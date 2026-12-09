@@ -1,0 +1,133 @@
+{
+  "version": "146.0.0",
+  "last_track_index": 8,
+  "open_blockers": [],
+  "last_run_date": "2026-12-09",
+  "history": [
+    {
+      "version": "136.0.0",
+      "track": 8,
+      "date": "2026-12-09",
+      "status": "fixed_and_verified"
+    },
+    {
+      "version": "138.0.0",
+      "track": 0,
+      "date": "2026-12-09",
+      "status": "fixed_and_verified",
+      "tests_passed": 273,
+      "summary": "Fixed 9:16 portrait 2-shot/duel right-edge clipping for wide multi-arm actors (Ravana) in episode_studio.py and multi-res/portrait actor scaling in agent_facade.shot_preview_animatic."
+    },
+    {
+      "version": "139.0.0",
+      "track": 1,
+      "date": "2026-12-09",
+      "status": "fixed_and_verified",
+      "tests_passed": 276,
+      "summary": "Fixed side-view hold_angle double-negation across 21 _side_arm_spec calls in myth_gods.py and unified 3/4_left/side_left facing=-1 across all 7 cast modules (182/182 combos passing)."
+    },
+    {
+      "version": "139.0.0",
+      "track": 2,
+      "date": "2026-12-09",
+      "status": "clean_pass_zero_defects",
+      "tests_passed": 276,
+      "summary": "0 P0/P1 defects across 38 skeletal_pose_engine tracks + 27 lifelike_motion_pack tracks (12/24/30/60 fps), VerletChainState (max stretch 1.1292x <= 1.25x up to dt=1.0s), solve_2bone_ik, and 0px grounded foot drift."
+    },
+    {
+      "version": "140.0.0",
+      "track": 3,
+      "date": "2026-12-09",
+      "status": "fixed_and_verified",
+      "tests_passed": 278,
+      "summary": "Fixed quick_character dropping eyes/expression/lid_slope_deg/lower_lid_push, wired **o + facial kwargs in myth_court_extra (rishi/marut/gandharva/apsara/chauri), wired brow_dy/lid into Krishna's divine face sculpt and eyes='closed' into Narasimha; verified EpisodeStudio multi-speaker lip-sync isolation (278/278 PASS)."
+    },
+    {
+      "version": "141.0.0",
+      "track": 4,
+      "date": "2026-12-09",
+      "status": "fixed_and_verified",
+      "tests_passed": 282,
+      "summary": "Fixed shiva_third_eye_fire face-safe leak (254.86->0.0 16:9, 16.90->0.0 9:16), wired wind forwarding into fire styles/fire_wall/yajna_fire/monsoon_storm, and fixed facing=-1 default wind bias on nature_wind/wind_grass/temple_banners (282/282 PASS)."
+    },
+    {
+      "version": "142.0.0",
+      "track_index": 5,
+      "track_name": "[10, 244] Color Safety, Premultiplied Alpha, DoF & Camera Passes",
+      "escalation_level": 1,
+      "tests_passed": 288,
+      "tests_total": 288,
+      "timestamp_utc": "2026-12-09T11:56:54Z",
+      "defects_fixed": [
+        "mesh_deform_rig_25d premult alpha dark-halo (50->0 RGB) + NaN guard",
+        "svg_vfx_overlay_bridge _resize_rgba_premultiplied bright-halo (+29->0 RGB, 1136->0 px>244)",
+        "sakuga_combat_vfx composite_rgba_onto_rgb LSB bias (91526->0 px<10)",
+        "anime_satsuei_optics composite_actor_with_light_wrap gamut lock (25600->0 px>244)",
+        "multiplane_camera_compositor small-roll+pan border leak (3072->0 px) + NaN/empty guards",
+        "episode_studio empty-RGBA DoF guard + [10,244] portrait verification strips"
+      ]
+    },
+    {
+      "version": "143.0.0",
+      "track_index": 6,
+      "track_name": "DSL/Facade/Studio Field Parity, Caching & Alias Resolution",
+      "escalation_level": 2,
+      "tests_passed": 293,
+      "tests_total": 293,
+      "timestamp_utc": "2026-12-09T12:29:19Z",
+      "defects_fixed": [
+        "anime_dsl ShotSpec parity (+7 fields: chariot_*, creature_center_x_norm, wind, mouth_viseme, costume2) + NaN/whitespace validation",
+        "puppet_quick_api costume (0->1742px) & lighting_preset (0->21569px) live wiring",
+        "puppet_quick_api NFKD IAST/Devanagari folding (Krsna->krishna, Sita->sita), 0 fuzzy collisions (kalki/narakasura/kamsa), 10 female canons, warned empty fallback",
+        "parallel_vector_renderer 0 orphaned .sock.json sidecars (4->0), corrupt cleanup, thread-safe .tmp, cache_dir stats sync, scale/arm_overrides/hip_dy keys",
+        "episode_studio costume2 + wind secondary motion wiring",
+        "agent_facade non-string catalog_search + NaN shot_render guard + unified resolution/fps cache keys"
+      ]
+    },
+    {
+      "version": "144.0.0",
+      "track_index": 7,
+      "track_name": "Wave 1 Motion Lock + FX Origin/Trajectory + Track 7 (Subtitles, Audio, OTIO, QA)",
+      "escalation_level": 3,
+      "tests_passed": 325,
+      "tests_total": 325,
+      "timestamp_utc": "2026-12-09T13:47:51Z",
+      "defects_fixed": [
+        "Wave 1: Forearm helicopter snap 12/30->0/30 tracks, walk/march/run skate 20-63u->0.00u, combat slide 17/26->0/26, native view=back, pre-IK squash_y foot pin 17.8u->0.00u, cadence_step 1s/3s fix, stride-synced actor_end_xy, front facing=-1 arm-swap fix",
+        "FX Origin: VfxSpatialContext crown/head/third_eye/weapon_angle_deg/tip_vel_xy, dynamic sword slash trajectories, shiva_third_eye_fire->third_eye, ganga_stream->crown, ShotBeat.vfx_origins override, agni_fire alias",
+        "Track 7: OTIO mixed hard_cut+xfade timebase & A/V sync 0.0ms drift, dialogue-only Pass-2 fix, audio_master pre-tamer & negative gain guard, run_tier1_qa LUFS bounds, ASS grapheme-safe wrap & 3-4 line auto-shrink, PIL Indic Noto font routing & Shorts margin"
+      ]
+    },
+    {
+      "version": "145.0.0",
+      "track_name": "Wave 2 Human Motion: Arm IK, Storybook Articulated Hands, Melee Duels & Socket Head Turns",
+      "tests_passed": 334,
+      "tests_total": 334,
+      "timestamp_utc": "2026-12-09T14:13:34Z",
+      "defects_fixed": [
+        "Two-handed weapon 2-bone off-hand arm IK (trishul std 113-201u->0.0u, gada std 189-207u->18.6-75.2u)",
+        "Bowstring nock exact pin to W_draw (0.00u overshoot across front/3-4/side)",
+        "5-finger articulated hands enabled in default storybook mode + 3-layer weapon grip _wrap_hand (0->2 calls/figure)",
+        "Socket-driven 2.5D head-turn bbox (crown->throat) + actor2 head_yaw & actor2_fx_stack parity",
+        "16:9 melee duel auto-spacing (-235.2px gap) + combat_tl actor2 knockback recoil (30.6px peak) + clash_sparks guard + 2-actor vertical eyeline gaze"
+      ]
+    },
+    {
+      "version": "146.0.0",
+      "track_index": 8,
+      "track_name": "Wave 3 Living Acting & Physics + Track 8 Split-Brain & Disconnected Flagship Asset Audit",
+      "escalation_level": 4,
+      "tests_passed": 354,
+      "tests_total": 354,
+      "timestamp_utc": "2026-12-09T14:40:00Z",
+      "defects_fixed": [
+        "Wave 3A secondary_motion_physics.py: hip_dy vertical acceleration forcing (0.00->10.26 deg cloth), mount_vel_xy whip forcing, init_state/return_state cross-shot spring carry-over (20.99->2.16 deg cut delta)",
+        "Wave 3B skeletal_pose_engine.py & lifelike_motion_pack.py: breath/torso_twist/rig_posture channels + 0.28 Hz breathing on holds + 6 STORYTELLING_TRACKS (padmasana_meditate_loop, seated_discourse, stand_to_kneel_pranam, collapse_to_knees, calm_dialogue_listen, gentle_explaining_mudra) + hand tags",
+        "Wave 3C crayon_human.py & episode_studio.py: torso_twist shoulder foreshortening, pallu_sway in 3/4+side & male uttariya, ShotBeat.beats timeline cross-fade, speech-driven dialogue body/mudra acting, mounted rider pitch/inertia coupling, cross-shot secondary state carry-over",
+        "Track 8A creature_vehicle_rig.py: wired 9 flagship myth_vahana rigs (257-1444 prims, 4.5x-9.9x richer), fixed garuda_swoop_strike edge clipping (74->0 px), enforced [10, 244] gamut clamping across all 16 creature kinds, fixed _wrap_hand formatting",
+        "Track 8B kit_registry.py, high_detail_backdrop_router.py, puppet_quick_api.py, anime_dsl.py: kurukshetra_dusk flagship precedence (598 vs 262 prims), ganga_ghat/ayodhya/lanka alias fixes, chandi/mahakali/mahishasura/hayagriva & 'back' view wiring, 38 dead module refs pruned, ShotSpec v144/v145 parity + multi-beat timeline"
+      ]
+    }
+  ],
+  "escalation_level": 4
+}

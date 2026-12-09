@@ -1,0 +1,2938 @@
+{
+  "kit_version": "71.0.0",
+  "generated_at": "2026-12-07T05:44:59Z",
+  "total_modules": 159,
+  "canonical_entry_points": [
+    "episode_compiler",
+    "episode_director",
+    "virtual_camera",
+    "dialogue_blocking",
+    "indic_caption_renderer",
+    "audio_master",
+    "combat_fx_composer",
+    "crayon_human",
+    "profile_rig",
+    "kit_registry",
+    "kit_core",
+    "palette_audit"
+  ],
+  "status_counts": {
+    "canonical": 136,
+    "legacy": 12,
+    "demo": 7,
+    "test": 4
+  },
+  "category_counts": {
+    "anime_cinema_and_physics": 20,
+    "audio_and_sfx": 2,
+    "character_rig_and_motion": 22,
+    "combat_and_weapons": 32,
+    "core_and_qa": 7,
+    "demos": 7,
+    "episode_pipeline": 5,
+    "fx_and_sakuga": 13,
+    "mounts_and_flight": 5,
+    "mythology_cast_and_scenes": 32,
+    "scenes_and_camera": 7,
+    "tests": 4,
+    "transitions": 3
+  },
+  "modules": [
+    {
+      "module": "aerial_camera_engine",
+      "category": "scenes_and_camera",
+      "line_count": 2534,
+      "status": "canonical",
+      "top_public_functions": [
+        "evaluate_camera_trajectory",
+        "render_aerial_vista_backdrop",
+        "compose_aerial_shot"
+      ],
+      "has_usage_notes": true,
+      "summary": "Aerial Cinema Engine — Reusable Elevated Sky, Bird's-Eye Topography & 6-DOF Aerial Camera System."
+    },
+    {
+      "module": "anim",
+      "category": "character_rig_and_motion",
+      "line_count": 2934,
+      "status": "canonical",
+      "top_public_functions": [
+        "Timeline",
+        "SpringDamper",
+        "BeatSequencer",
+        "HeadTurnKeyframe",
+        "speed_ramp_curve",
+        "camera_shake_impact",
+        "squash_stretch",
+        "footfall_squash",
+        "jump_arc",
+        "wrap_squash_stretch",
+        "spring_solve",
+        "follow"
+      ],
+      "has_usage_notes": false,
+      "summary": "anim.py - keyframes, easing, spring-damped secondary motion physics, squash-and-stretch, multi-script discrete & continuous co-articulated lip-sync, episode..."
+    },
+    {
+      "module": "animal_motion",
+      "category": "mounts_and_flight",
+      "line_count": 6322,
+      "status": "canonical",
+      "top_public_functions": [
+        "AnimatedSVG",
+        "eye",
+        "animate_animal_obj",
+        "animate_animal",
+        "render_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "animal_motion.py: Complete Animal, Combat & Chariot Movement Library for kit_v12.0.0_vahana_multiarm_studio"
+    },
+    {
+      "module": "anime_camera_optics",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1275,
+      "status": "canonical",
+      "top_public_functions": [
+        "enforce_warm_crayon_gamut_pil",
+        "rack_focus_curve",
+        "compose_depth_of_field_pil",
+        "apply_warm_halation_pil",
+        "render_foreground_bokeh_svg",
+        "apply_aerial_perspective_pil",
+        "camera_breathing_transform",
+        "apply_camera_breathing_pil",
+        "compose_cinematic_optics_pil"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_camera_optics.py — Makoto Shinkai / Ufotable Camera & Lens Optics Studio (v55.0.0)."
+    },
+    {
+      "module": "anime_cinema_composition",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1590,
+      "status": "canonical",
+      "top_public_functions": [
+        "ForegroundFrameSpec",
+        "CameraAngleSpec",
+        "register_foreground_frame",
+        "unregister_foreground_frame",
+        "register_camera_angle",
+        "unregister_camera_angle",
+        "list_foreground_frames",
+        "list_camera_angles",
+        "render_foreground_silhouette_svg",
+        "apply_cinema_framing_pil",
+        "cinema_composition_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_cinema_composition.py — Cinematic Camera Composition, Foreground Depth"
+    },
+    {
+      "module": "anime_cinematic_staging",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1282,
+      "status": "canonical",
+      "top_public_functions": [
+        "ActorSlotSpec",
+        "StagingPresetSpec",
+        "register_staging_preset",
+        "unregister_staging_preset",
+        "list_staging_presets",
+        "get_staging_preset",
+        "compute_stage_blocking",
+        "render_ots_foreground_shoulder_svg",
+        "render_staging_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "Anime Cinematic Staging, Shot-Reverse-Shot & Spatial Depth Blocking Module."
+    },
+    {
+      "module": "anime_cloth_hair_physics",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1394,
+      "status": "canonical",
+      "top_public_functions": [
+        "ClothMaterialSpec",
+        "register_cloth_material",
+        "unregister_cloth_material",
+        "list_cloth_materials",
+        "get_cloth_material",
+        "solve_cloth_chain",
+        "render_cloth_ribbon_svg",
+        "render_hair_inertia_svg",
+        "render_garland_pendulum_svg",
+        "cloth_hair_physics_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_cloth_hair_physics.py — Anime Cloth Tension, Garment Drag & Hair/Garland"
+    },
+    {
+      "module": "anime_color_script_engine",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1165,
+      "status": "canonical",
+      "top_public_functions": [
+        "ColorScriptSpec",
+        "register_color_script",
+        "unregister_color_script",
+        "list_color_scripts",
+        "get_color_script",
+        "interpolate_color_script",
+        "render_color_script_backdrop_svg",
+        "apply_color_script_atmosphere_pil",
+        "color_script_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_color_script_engine.py — Reusable, Extensible Anime Color-Script &"
+    },
+    {
+      "module": "anime_eye_acting_cinema",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1728,
+      "status": "canonical",
+      "top_public_functions": [
+        "EyeActingPresetSpec",
+        "register_eye_acting_preset",
+        "unregister_eye_acting_preset",
+        "list_eye_acting_presets",
+        "get_eye_acting_preset",
+        "compute_eye_acting_state",
+        "render_eye_acting_closeup_svg",
+        "eye_acting_cutin_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_eye_acting_cinema.py — Kyoto Animation / Ufotable Cinematic Eye-Acting, Tear-Film Shimmer, Pupil Dilation & Iris Reflection Close-Up Engine (v63.0.0)."
+    },
+    {
+      "module": "anime_foreground_depth_framing",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1582,
+      "status": "canonical",
+      "top_public_functions": [
+        "ForegroundFramingSpec",
+        "register_foreground_framing_preset",
+        "unregister_foreground_framing_preset",
+        "list_foreground_framing_presets",
+        "get_foreground_framing_preset",
+        "compute_rack_focus",
+        "render_foreground_framing_svg",
+        "apply_rack_focus_pil",
+        "foreground_depth_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_foreground_depth_framing.py — Ghibli / MAPPA Foreground Silhouette Depth"
+    },
+    {
+      "module": "anime_fx_brushwork_domains",
+      "category": "fx_and_sakuga",
+      "line_count": 2129,
+      "status": "canonical",
+      "top_public_functions": [
+        "render_brushwork_slash_svg",
+        "render_mythic_domain_svg",
+        "brushwork_domain_fx_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_brushwork_domains.py — Warm-Crayon Face-Safe Brushwork Elemental Slashes & Mythic Domain Expansion FX."
+    },
+    {
+      "module": "anime_fx_cosmic",
+      "category": "fx_and_sakuga",
+      "line_count": 3766,
+      "status": "canonical",
+      "top_public_functions": [
+        "astra_beam_clash",
+        "divine_teleport_beam",
+        "celestial_boon_rings",
+        "asura_maya_mist",
+        "domain_expansion",
+        "aura_pressure_wave",
+        "cosmic_vishwaroopa_rings"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_cosmic.py — 2.5D Warm-Crayon Mythological Cosmic, Domain Expansion & Aura Pressure FX."
+    },
+    {
+      "module": "anime_fx_crayon_grain",
+      "category": "fx_and_sakuga",
+      "line_count": 1862,
+      "status": "canonical",
+      "top_public_functions": [
+        "crayon_paper_grain_overlay",
+        "crayon_hand_boil_aura",
+        "crayon_chalk_dust_puff",
+        "crayon_emote_pop",
+        "crayon_scribble_cloud",
+        "crayon_halftone_overlay",
+        "crayon_watercolor_wash"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_crayon_grain.py — Authentic Ghibli / Shin-chan Hand-Drawn Paper Boil, Warm-Ink Halftone & Watercolor Wash FX."
+    },
+    {
+      "module": "anime_fx_divine",
+      "category": "fx_and_sakuga",
+      "line_count": 4194,
+      "status": "canonical",
+      "top_public_functions": [
+        "divine_light_rays",
+        "divine_mandala_seal",
+        "domain_aura_pressure_waves",
+        "aura_flame_ribbons",
+        "elemental_smear_arc",
+        "weapon_clash_sparks",
+        "agni_brush_slash",
+        "ganga_jade_ribbon",
+        "indra_vajra_brush_arc",
+        "divine_lotus_darshan_rays"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_divine.py — 2.5D Warm-Crayon Mythological Divine Energy & Elemental Anime FX."
+    },
+    {
+      "module": "anime_fx_engine",
+      "category": "fx_and_sakuga",
+      "line_count": 2780,
+      "status": "legacy",
+      "top_public_functions": [
+        "refresh_anime_fx_registry",
+        "list_anime_fx",
+        "list_timing_fx",
+        "register_anime_fx",
+        "get_anime_fx",
+        "render_anime_fx",
+        "render_anime_fx_sheet",
+        "render_crayon_v17_fx_sheet",
+        "render_sakuga_v30_fx_sheet",
+        "get_fx_usage_notes"
+      ],
+      "has_usage_notes": false,
+      "summary": "anime_fx_engine.py — Unified Anime FX Facade & Dispatcher (Kit v30.0.0)",
+      "superseded_by": "combat_fx_composer"
+    },
+    {
+      "module": "anime_fx_framing",
+      "category": "fx_and_sakuga",
+      "line_count": 4013,
+      "status": "canonical",
+      "top_public_functions": [
+        "eye_cut_in_bar",
+        "mood_flash_cut",
+        "falling_petals",
+        "battle_embers",
+        "monsoon_rain_streaks",
+        "sanctum_god_rays",
+        "akira_light_trail_ribbons",
+        "kaneda_light_trail_ribbons",
+        "focus_lines",
+        "rush_speedlines",
+        "dynamic_speedlines",
+        "comic_emote"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_framing.py — Dramatic Anime Framing Cuts & Living Foreground Atmosphere Overlays."
+    },
+    {
+      "module": "anime_fx_ghibli_atmos",
+      "category": "fx_and_sakuga",
+      "line_count": 1409,
+      "status": "legacy",
+      "top_public_functions": [
+        "render_ghibli_clouds_svg",
+        "render_divine_godrays_svg",
+        "render_comic_emote_svg",
+        "ghibli_atmos_fx_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_ghibli_atmos.py — Studio Ghibli / Crayon Shin-chan Painterly Clouds, Volumetric Divine God-Rays, Temple Incense & Warm-Crayon Comic Emotes.",
+      "superseded_by": "anime_fx_ghibli_clouds_emotes"
+    },
+    {
+      "module": "anime_fx_ghibli_clouds_emotes",
+      "category": "fx_and_sakuga",
+      "line_count": 2367,
+      "status": "canonical",
+      "top_public_functions": [
+        "render_ghibli_cloud_bloom_svg",
+        "render_aerial_cloud_sea_svg",
+        "render_birdseye_cloud_sea_svg",
+        "render_divine_god_rays_svg",
+        "render_anime_emote_svg",
+        "ghibli_clouds_emotes_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_ghibli_clouds_emotes.py — Track B & v50 Aerial Cinema Wave: Studio Ghibli /"
+    },
+    {
+      "module": "anime_fx_impact",
+      "category": "fx_and_sakuga",
+      "line_count": 2920,
+      "status": "canonical",
+      "top_public_functions": [
+        "impact_frame",
+        "speed_lines_radial",
+        "focus_burst",
+        "dash_afterimage",
+        "yutapon_debris_burst",
+        "ground_shockwave_debris",
+        "directional_shockwave_cone",
+        "ground_dust_bloom",
+        "hit_stop_schedule",
+        "sakuga_hit_stop_punch",
+        "impact_shake_offset"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_impact.py — Hand-Drawn 2.5D Warm-Crayon Sakuga Combat Impact & Motion FX."
+    },
+    {
+      "module": "anime_fx_kaneda_smears",
+      "category": "fx_and_sakuga",
+      "line_count": 1487,
+      "status": "canonical",
+      "top_public_functions": [
+        "render_kaneda_light_ribbon_svg",
+        "render_multi_echo_smear_svg",
+        "render_warm_ink_impact_cut_svg",
+        "kaneda_smear_impact_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_kaneda_smears.py — Researched Kaneda Light-Trail Ribbons, Studio Trigger"
+    },
+    {
+      "module": "anime_fx_sakuga",
+      "category": "fx_and_sakuga",
+      "line_count": 2799,
+      "status": "canonical",
+      "top_public_functions": [
+        "ghibli_fire_cloud_dust_bloom",
+        "yutapon_debris_cubes",
+        "ukiyoe_brushwork_slash",
+        "sakuga_polarity_impact_frame",
+        "kaneda_light_trails",
+        "domain_mandala_expansion",
+        "render_sakuga_fx_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_fx_sakuga.py — Researched Sakuga Anime VFX in Warm Grainy Crayon Palette."
+    },
+    {
+      "module": "anime_grounded_shadows_flicker",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1397,
+      "status": "canonical",
+      "top_public_functions": [
+        "ShadowLightSpec",
+        "register_shadow_preset",
+        "unregister_shadow_preset",
+        "render_grounded_contact_shadow_svg",
+        "render_fire_flicker_rim_svg",
+        "apply_flicker_lighting_pil",
+        "grounded_shadow_flicker_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_grounded_shadows_flicker.py — Ufotable / Wit / MAPPA Satsuei Grounded Contact"
+    },
+    {
+      "module": "anime_hand_acting_cinema",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1795,
+      "status": "canonical",
+      "top_public_functions": [
+        "HandActingPresetSpec",
+        "register_hand_acting_preset",
+        "unregister_hand_acting_preset",
+        "list_hand_acting_presets",
+        "get_hand_acting_preset",
+        "compute_finger_kinematics",
+        "render_hand_acting_svg",
+        "hand_acting_closeup_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "Anime Expressive Hand-Acting, Articulated Finger Follow-Through & Sacred Prop-Grip Cinema."
+    },
+    {
+      "module": "anime_lighting_cinema",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1585,
+      "status": "canonical",
+      "top_public_functions": [
+        "render_contact_ao_and_cast_shadow_svg",
+        "render_rim_light_halo_svg",
+        "render_komorebi_light_svg",
+        "apply_cinema_lighting_pil",
+        "cinema_lighting_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_lighting_cinema.py — Cinema Lighting, Directional Cast Shadows, Rim Light, Contact Ambient Occlusion & Komorebi Dappled Light (*Satsuei* Compositing)"
+    },
+    {
+      "module": "anime_line_craft",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1440,
+      "status": "canonical",
+      "top_public_functions": [
+        "LineCraftSpec",
+        "register_line_craft_preset",
+        "unregister_line_craft_preset",
+        "list_line_craft_presets",
+        "get_line_craft_preset",
+        "enforce_warm_crayon_gamut_pil",
+        "apply_variable_line_weight_svg",
+        "apply_colored_ink_pil",
+        "line_craft_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_line_craft.py — Hand-Drawn Craft, Variable Line-Weight Hierarchy &"
+    },
+    {
+      "module": "anime_living_ambience_fx",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1649,
+      "status": "canonical",
+      "top_public_functions": [
+        "AmbiencePresetSpec",
+        "list_ambience_presets",
+        "get_ambience_preset",
+        "register_ambience_preset",
+        "unregister_ambience_preset",
+        "render_yajna_fire_plume_svg",
+        "render_diya_lamp_row_svg",
+        "render_dusk_fireflies_svg",
+        "render_distant_birds_svg",
+        "render_incense_ribbon_svg",
+        "living_ambience_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_living_ambience_fx.py — Living Environmental Micro-Life, Sacred Fire/Yajna"
+    },
+    {
+      "module": "anime_material_and_ambience",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1473,
+      "status": "legacy",
+      "top_public_functions": [
+        "render_water_caustics_svg",
+        "render_metallic_glint_svg",
+        "render_living_ambience_svg",
+        "material_ambience_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_material_and_ambience.py — Tactile Materiality & Living Environmental Micro-Life",
+      "superseded_by": "anime_living_ambience_fx"
+    },
+    {
+      "module": "anime_micro_acting",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1839,
+      "status": "canonical",
+      "top_public_functions": [
+        "MicroActingSpec",
+        "list_micro_acting_presets",
+        "get_micro_acting_preset",
+        "register_micro_acting_preset",
+        "unregister_micro_acting_preset",
+        "compute_micro_acting_state",
+        "render_expressive_hand_closeup_svg",
+        "render_micro_acting_overlay_svg",
+        "micro_acting_showcase_frame",
+        "render_micro_acting_showcase_sheet",
+        "render_micro_acting_showcase_video"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_micro_acting.py — Anime Micro-Acting, Posture Counterbalance & Expressive Hand/Eye Detail Engine (v58.0.0)."
+    },
+    {
+      "module": "anime_motion_realism",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1876,
+      "status": "canonical",
+      "top_public_functions": [
+        "SpringChainSolver",
+        "quantize_on_twos_threes",
+        "sakuga_cadence_time",
+        "solve_cloth_hair_lag",
+        "sakuga_ease_curve",
+        "strain_micro_tremor",
+        "weight_transfer_arc",
+        "motion_realism_comparison_frame",
+        "render_comparison_keyframe_sheet",
+        "render_comparison_video"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_motion_realism.py — Sakuga Motion Realism Engine (v55.0.0)."
+    },
+    {
+      "module": "anime_nature_wind_physics",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1739,
+      "status": "canonical",
+      "top_public_functions": [
+        "WindFieldSpec",
+        "NatureWindPreset",
+        "list_wind_presets",
+        "register_wind_preset",
+        "unregister_wind_preset",
+        "render_wind_grass_svg",
+        "render_temple_banners_svg",
+        "render_komorebi_dapple_svg",
+        "render_water_caustics_svg",
+        "nature_wind_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "Anime Nature Wind, Swaying Grass, Temple Banners, Komorebi & Water Caustics."
+    },
+    {
+      "module": "anime_parallax_and_cadence",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1940,
+      "status": "canonical",
+      "top_public_functions": [
+        "ParallaxPlaneSpec",
+        "ParallaxSceneSpec",
+        "CadenceProfileSpec",
+        "register_parallax_preset",
+        "unregister_parallax_preset",
+        "list_parallax_presets",
+        "register_cadence_preset",
+        "unregister_cadence_preset",
+        "list_cadence_presets",
+        "sample_anime_cadence",
+        "render_multiplane_parallax_svg",
+        "parallax_cadence_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "Multi-Plane Aerial Perspective Parallax & True 1s/2s/3s Anime Cadence Timing Engine."
+    },
+    {
+      "module": "anime_water_reflection_physics",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1549,
+      "status": "legacy",
+      "top_public_functions": [
+        "WaterSurfaceSpec",
+        "register_water_surface_preset",
+        "unregister_water_surface_preset",
+        "list_water_surface_presets",
+        "get_water_surface_preset",
+        "render_ripple_rings_svg",
+        "render_water_surface_svg",
+        "render_floating_diyas_svg",
+        "apply_water_reflection_pil",
+        "water_reflection_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_water_reflection_physics.py — Ghibli / Makoto Shinkai Sacred River &",
+      "superseded_by": "anime_weather_water_physics"
+    },
+    {
+      "module": "anime_weather_water_physics",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1733,
+      "status": "canonical",
+      "top_public_functions": [
+        "WeatherPresetSpec",
+        "register_weather_preset",
+        "unregister_weather_preset",
+        "list_weather_presets",
+        "render_monsoon_rain_svg",
+        "render_water_reflection_svg",
+        "apply_water_reflection_pil",
+        "render_valley_mist_svg",
+        "weather_water_showcase_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_weather_water_physics.py — Natural Weather, Monsoon Rain, Splash Rings, Water Reflections & Valley Mist Physics Engine (Kit v58.0.0)."
+    },
+    {
+      "module": "anime_weight_and_footwork",
+      "category": "anime_cinema_and_physics",
+      "line_count": 1464,
+      "status": "canonical",
+      "top_public_functions": [
+        "FootworkSpec",
+        "register_footwork_preset",
+        "unregister_footwork_preset",
+        "list_footwork_presets",
+        "get_footwork_preset",
+        "compute_footwork_kinematics",
+        "render_footwork_contact_fx_svg",
+        "footwork_realism_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "anime_weight_and_footwork.py — Anime Grounded Footwork, Weight Transfer &"
+    },
+    {
+      "module": "arrow_multiply_fx",
+      "category": "combat_and_weapons",
+      "line_count": 2916,
+      "status": "canonical",
+      "top_public_functions": [
+        "render_multiplying_arrows",
+        "arrow_multiply_frame",
+        "render_arrow_multiply_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "arrow_multiply_fx.py — Multiplying Arrows Mid-Flight Engine (Bana-Varsha / Astra-Vrishti)."
+    },
+    {
+      "module": "audio_master",
+      "category": "audio_and_sfx",
+      "line_count": 1243,
+      "status": "canonical",
+      "top_public_functions": [
+        "probe_audio_duration",
+        "decode_audio_to_pcm_mono",
+        "extract_audio_visemes",
+        "viseme_sequence_strings",
+        "list_ambient_presets",
+        "generate_ambient_bed",
+        "measure_loudness",
+        "master_episode_audio"
+      ],
+      "has_usage_notes": true,
+      "summary": "Universal MP3/WAV 6-viseme lip-sync, procedural Indian BGM beds, and broadcast audio mastering."
+    },
+    {
+      "module": "birdseye_battle_cinema",
+      "category": "scenes_and_camera",
+      "line_count": 1568,
+      "status": "canonical",
+      "top_public_functions": [
+        "render_birdseye_formation_svg",
+        "birdseye_battle_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "Bird's-Eye Epic Battle & Chakravyuha Formation Cinema."
+    },
+    {
+      "module": "birdseye_temples_cities",
+      "category": "scenes_and_camera",
+      "line_count": 1506,
+      "status": "canonical",
+      "top_public_functions": [
+        "list_sacred_cities",
+        "birdseye_city_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "Bird's-Eye Sacred Cities & Temple Complexes — Painterly High-Angle Aerial Module."
+    },
+    {
+      "module": "canon_pose_hook",
+      "category": "character_rig_and_motion",
+      "line_count": 1633,
+      "status": "canonical",
+      "top_public_functions": [
+        "resolve_viseme",
+        "resolve_face_profile",
+        "resolve_body_type",
+        "retarget_arms",
+        "hide_weapon_on_arms",
+        "strip_hand_weapons_from_figure",
+        "apply_pose_dict_to_figure_kwargs",
+        "build_canon_with_pose",
+        "apply_canon_pose_hook"
+      ],
+      "has_usage_notes": false,
+      "summary": "Universal Canon Pose Hook (canon_pose_hook.py) — kit_v23.0.0_magical_weapon_studio."
+    },
+    {
+      "module": "celestial_flight",
+      "category": "mounts_and_flight",
+      "line_count": 5438,
+      "status": "canonical",
+      "top_public_functions": [
+        "multi_arm_flight_articulation",
+        "flight_pose_dict",
+        "flight_fx_svg",
+        "celestial_flight_frame",
+        "render_flight_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "celestial_flight.py — Natural Celestial Flying System for Kit v26.0.0"
+    },
+    {
+      "module": "chakra_front_fx",
+      "category": "combat_and_weapons",
+      "line_count": 1486,
+      "status": "canonical",
+      "top_public_functions": [
+        "front_chakra_spin_launch_frame",
+        "front_chakra_slicing_barrage_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "Cinema-grade Front-View Discus / Sudarshana Chakra Visual Effects Module."
+    },
+    {
+      "module": "combat_front_fx",
+      "category": "combat_and_weapons",
+      "line_count": 2262,
+      "status": "canonical",
+      "top_public_functions": [
+        "front_slash_arc",
+        "front_thrust_rings",
+        "front_ground_shatter",
+        "front_impact_burst",
+        "front_aura_flare",
+        "front_cross_parry_burst",
+        "front_shockwave_cone",
+        "front_multiarm_barrage",
+        "render_front_fx",
+        "preview_sheet",
+        "composite_warrior_preview"
+      ],
+      "has_usage_notes": true,
+      "summary": "combat_front_fx.py — Front-View Multi-Arm & Close-Quarters Perspective Combat VFX Library."
+    },
+    {
+      "module": "combat_fx_composer",
+      "category": "combat_and_weapons",
+      "line_count": 2000,
+      "status": "canonical",
+      "top_public_functions": [
+        "CombatFXComposer",
+        "sanitize_float",
+        "sanitize_phase",
+        "sanitize_dims",
+        "sanitize_view",
+        "enforce_safe_speedline_radius",
+        "strip_xml_decl",
+        "strip_outer_svg",
+        "strip_duel_backdrop",
+        "ensure_crayon_defs",
+        "scope_svg_ids",
+        "inject_layers"
+      ],
+      "has_usage_notes": true,
+      "summary": "Extensible Combat FX Composer Engine (Kit v56.0.0)."
+    },
+    {
+      "module": "combat_motion",
+      "category": "combat_and_weapons",
+      "line_count": 5626,
+      "status": "canonical",
+      "top_public_functions": [
+        "side_leg_ik",
+        "build_side_legs",
+        "side_arm",
+        "arm_joints_design",
+        "weapon_tip_design",
+        "design_to_screen",
+        "build_front_legs",
+        "front_arm",
+        "tq_arm",
+        "arm_joints_design_view",
+        "weapon_tip_design_view",
+        "sword_slash"
+      ],
+      "has_usage_notes": true,
+      "summary": "combat_motion.py — Martial Arts & Divine Fighting Choreography for Indian Mythology 2D Animation."
+    },
+    {
+      "module": "components",
+      "category": "scenes_and_camera",
+      "line_count": 1709,
+      "status": "canonical",
+      "top_public_functions": [
+        "uid",
+        "comp",
+        "tint_overlay",
+        "sky",
+        "hills",
+        "plaster_wall",
+        "dado",
+        "tile_wall",
+        "floor",
+        "ground",
+        "road",
+        "river"
+      ],
+      "has_usage_notes": false,
+      "summary": "components.py (v2.2) - reusable background parts. Every component: f(x, y, s=1, P=palette, seed=0, **kw) -> svg string."
+    },
+    {
+      "module": "crayon_finish",
+      "category": "core_and_qa",
+      "line_count": 507,
+      "status": "canonical",
+      "top_public_functions": [
+        "list_presets",
+        "get_preset",
+        "anchor",
+        "finish_svg",
+        "finish_array",
+        "finish_image",
+        "finish"
+      ],
+      "has_usage_notes": true,
+      "summary": "crayon_finish.py — Shared Wax-Crayon Paper Grain, Line Wobble & Studio Finish Engine (v42.0.0)."
+    },
+    {
+      "module": "crayon_grade",
+      "category": "core_and_qa",
+      "line_count": 696,
+      "status": "canonical",
+      "top_public_functions": [
+        "list_presets",
+        "get_preset",
+        "grade_hex",
+        "grade_svg",
+        "check",
+        "enforce_crayon_gamut_array",
+        "grade_array",
+        "grade_image",
+        "grade",
+        "audit_image_palette"
+      ],
+      "has_usage_notes": true,
+      "summary": "crayon_grade.py — Deterministic Warm Wax-Crayon Palette Guardian & Color Grading Engine (v42.0.0)."
+    },
+    {
+      "module": "crayon_human",
+      "category": "character_rig_and_motion",
+      "line_count": 7790,
+      "status": "canonical",
+      "top_public_functions": [
+        "Arm",
+        "Figure",
+        "tube",
+        "list_body_types",
+        "resolve_body_type",
+        "limb_poly",
+        "union",
+        "KIRITA",
+        "halo",
+        "third_eye",
+        "tripundra",
+        "vaishnava_tilak"
+      ],
+      "has_usage_notes": false,
+      "summary": "crayon_human.py - a reusable, parametric \"human base\" for the crayon/folk-art style."
+    },
+    {
+      "module": "demo_anim",
+      "category": "demos",
+      "line_count": 63,
+      "status": "demo",
+      "top_public_functions": [
+        "bg",
+        "frame"
+      ],
+      "has_usage_notes": false,
+      "summary": "animation benchmark clip: a man walks in, raises a hand and talks; a woman listens (blinks, nods, smiles)."
+    },
+    {
+      "module": "demo_cloth",
+      "category": "demos",
+      "line_count": 32,
+      "status": "demo",
+      "top_public_functions": [
+        "bg",
+        "frame"
+      ],
+      "has_usage_notes": false,
+      "summary": "v1.6 animation test: cloth + hair follow-through while four people walk. OLD (no cloth_sway) shows the stiff hem."
+    },
+    {
+      "module": "demo_emotions",
+      "category": "demos",
+      "line_count": 13,
+      "status": "demo",
+      "top_public_functions": [
+        "frame"
+      ],
+      "has_usage_notes": false,
+      "summary": "expression cycle clip: one kid goes through 10 emotions (hard cuts on twos, like a cartoon take). usage: demo_emotions.py <outdir>"
+    },
+    {
+      "module": "demo_episode",
+      "category": "demos",
+      "line_count": 59,
+      "status": "demo",
+      "top_public_functions": [
+        "kid_idle",
+        "shot_wide",
+        "shot_close",
+        "shot_group2",
+        "frame"
+      ],
+      "has_usage_notes": false,
+      "summary": "mini episode beat (8 s): wide group -> pan insert -> reaction close-up gag -> group with faces swapped."
+    },
+    {
+      "module": "demo_hair",
+      "category": "demos",
+      "line_count": 30,
+      "status": "demo",
+      "top_public_functions": [
+        "bg",
+        "frame"
+      ],
+      "has_usage_notes": false,
+      "summary": "v1.5 animation test: hair follow-through. Four people shake/turn their heads; braids, ponytail, pigtails and a tied-back tail swing with a lag."
+    },
+    {
+      "module": "demo_humans",
+      "category": "demos",
+      "line_count": 271,
+      "status": "demo",
+      "top_public_functions": [
+        "Clip",
+        "floor_bg",
+        "head_fig",
+        "kid"
+      ],
+      "has_usage_notes": false,
+      "summary": "Benchmark sheet generator demonstrating crayon_human Figure poses, garments, and deity add-ons."
+    },
+    {
+      "module": "demo_pan",
+      "category": "demos",
+      "line_count": 19,
+      "status": "demo",
+      "top_public_functions": [
+        "frame"
+      ],
+      "has_usage_notes": false,
+      "summary": "v1.7 parallax pan test: camera tracks a walker through a wide village world; far/mid/near layers move at different speeds. 4 s."
+    },
+    {
+      "module": "emotion_morph",
+      "category": "character_rig_and_motion",
+      "line_count": 2800,
+      "status": "canonical",
+      "top_public_functions": [
+        "interpolate_emotion",
+        "render_emotion_face_overlay",
+        "emotion_morph_frame",
+        "render_emotion_morph_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "emotion_morph.py — Smooth Multi-View Emotion-Transition Animation Engine for Kit v26.0.0"
+    },
+    {
+      "module": "episode_director",
+      "category": "episode_pipeline",
+      "line_count": 9668,
+      "status": "canonical",
+      "top_public_functions": [
+        "ActorSpec",
+        "ShotSpec",
+        "EpisodeDirector",
+        "compute_auto_blink",
+        "compute_dialogue_lipsync",
+        "extract_wav_visemes",
+        "audit_shot_layout",
+        "audit_rendered_frame",
+        "compute_hit_stop_time",
+        "compute_impact_shake_offset",
+        "build_demo_storyboard",
+        "build_epic_battle_demo"
+      ],
+      "has_usage_notes": false,
+      "summary": "episode_director.py - End-to-End Storyboard-to-MP4 Episode Director for kit_v28.0.0_celestial_anatomy_and_living_idle_studio."
+    },
+    {
+      "module": "face_motion",
+      "category": "character_rig_and_motion",
+      "line_count": 4022,
+      "status": "canonical",
+      "top_public_functions": [
+        "organic_blink_closure",
+        "mouth_svg",
+        "apply_continuous_mouth",
+        "eye_saccade_state",
+        "speech_state",
+        "resolve_emotion",
+        "emotion_curve",
+        "blend_emotions",
+        "dramatic_emotion_transition",
+        "expression_morph",
+        "emotion_fx_svg",
+        "apply_emotion_morph"
+      ],
+      "has_usage_notes": true,
+      "summary": "face_motion.py — Master Facial Animation, Full Navarasa + Storytelling Emotions, Continuous Emotion Morphing, Continuous Mouth Open/Close & Micro-Expressions"
+    },
+    {
+      "module": "fist_fight_combat",
+      "category": "combat_and_weapons",
+      "line_count": 3235,
+      "status": "canonical",
+      "top_public_functions": [
+        "fist_fight_pose_dict",
+        "fist_fight_fx_svg",
+        "fist_fight_frame",
+        "render_fist_fight_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "fist_fight_combat.py — Celestial Bare-Hand Fist-Fighting (Malla-Yuddha) Studio."
+    },
+    {
+      "module": "front_pose_engine",
+      "category": "character_rig_and_motion",
+      "line_count": 2392,
+      "status": "canonical",
+      "top_public_functions": [
+        "front_pose_params",
+        "canon_pose_overrides",
+        "apply_front_pose_to_arms",
+        "pose_canon_figure",
+        "front_pose_frame",
+        "render_pose_sheet"
+      ],
+      "has_usage_notes": false,
+      "summary": "front_pose_engine.py — Cinema-Grade Front-View Combat Stances & Pose Dynamics Engine (Kit v27.0.0)."
+    },
+    {
+      "module": "front_weapon_fx",
+      "category": "combat_and_weapons",
+      "line_count": 1823,
+      "status": "canonical",
+      "top_public_functions": [
+        "front_sword_slash_frame",
+        "front_spear_throw_frame",
+        "front_gada_smash_frame",
+        "front_chakra_spin_throw_frame",
+        "front_weapon_fx_frame",
+        "render_front_weapon_fx_catalog_sheet"
+      ],
+      "has_usage_notes": false,
+      "summary": "front_weapon_fx.py — Front-View Camera-Facing Weapon Visual Effects for Kit v37.0.0."
+    },
+    {
+      "module": "garment_engine",
+      "category": "character_rig_and_motion",
+      "line_count": 2923,
+      "status": "canonical",
+      "top_public_functions": [
+        "GarmentSpec",
+        "LegJoints",
+        "ArmJoints",
+        "BodyEnvelope",
+        "build_envelope",
+        "register_garment",
+        "get_garment",
+        "list_garments",
+        "render_garment",
+        "render_outfit",
+        "composite_on_figure"
+      ],
+      "has_usage_notes": false,
+      "summary": "garment_engine.py — Unified Parametric Multi-View Clothing Engine (Single-Source-of-Truth)."
+    },
+    {
+      "module": "hairlib",
+      "category": "character_rig_and_motion",
+      "line_count": 1267,
+      "status": "canonical",
+      "top_public_functions": [
+        "mix",
+        "cap",
+        "mass",
+        "sheen",
+        "blobs",
+        "ring",
+        "tie",
+        "braid",
+        "crop",
+        "sidepart",
+        "pompadour",
+        "curly"
+      ],
+      "has_usage_notes": false,
+      "summary": "hairlib.py (v2.3) - hairstyle + beard + accessory library for crayon_human.Figure."
+    },
+    {
+      "module": "hit_reaction_and_defeat",
+      "category": "combat_and_weapons",
+      "line_count": 3098,
+      "status": "canonical",
+      "top_public_functions": [
+        "hit_reaction_pose_dict",
+        "hit_reaction_fx_svg",
+        "defeat_pose_dict",
+        "defeat_fx_svg",
+        "render_hit_reaction_frame",
+        "render_defeat_frame",
+        "render_hit_and_defeat_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "hit_reaction_and_defeat.py — Hit-Reaction (Getting Hurt) & Defeat Animation Engine."
+    },
+    {
+      "module": "hoof_dust_fx",
+      "category": "mounts_and_flight",
+      "line_count": 2747,
+      "status": "canonical",
+      "top_public_functions": [
+        "render_wing_wash_svg",
+        "render_cloud_break_ring_svg",
+        "render_hoof_dust_svg",
+        "hoof_dust_demo_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "hoof_dust_fx.py — Painterly Warm-Crayon Hoof, Paw, Seismic Stomp & Avian Wing-Wash FX Module"
+    },
+    {
+      "module": "horde_and_goddess_arms_fx",
+      "category": "combat_and_weapons",
+      "line_count": 1374,
+      "status": "canonical",
+      "top_public_functions": [
+        "asura_horde_march_frame",
+        "goddess_multi_arm_display_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "horde_and_goddess_arms_fx.py — Kit v42.0.0 Demon Horde Formation/Animation & Goddess Multi-Arm Radiance FX."
+    },
+    {
+      "module": "human_actions",
+      "category": "character_rig_and_motion",
+      "line_count": 5167,
+      "status": "canonical",
+      "top_public_functions": [
+        "resolve_canon_actor",
+        "retarget_canon_arms",
+        "namaste_deep",
+        "aarti_circle",
+        "offer_flowers",
+        "meditate_breathe",
+        "prostrate_pranam",
+        "point_dramatic",
+        "wave_greet",
+        "pick_up_object",
+        "laugh_hearty",
+        "cry_wipe_tears"
+      ],
+      "has_usage_notes": true,
+      "summary": "human_actions.py - Everyday, Devotional, Locomotion & Dramatic Human Movement Library for crayon_human."
+    },
+    {
+      "module": "human_face_control",
+      "category": "character_rig_and_motion",
+      "line_count": 2587,
+      "status": "canonical",
+      "top_public_functions": [
+        "FaceRigState",
+        "blink_envelope",
+        "gaze_shift_curve",
+        "interpolate_face_rig",
+        "text_to_viseme_sequence",
+        "sample_viseme_at_time",
+        "render_face_rig_overlay",
+        "inject_face_rig_into_figure",
+        "face_performance_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "human_face_control.py — Broadcast-Grade Human & Celestial Facial Performance, Multi-View Lip-Sync Visemes, Coupled Brow-Eye-Cheek Micro-Expressions,"
+    },
+    {
+      "module": "human_limb_control",
+      "category": "character_rig_and_motion",
+      "line_count": 4319,
+      "status": "canonical",
+      "top_public_functions": [
+        "forward_kinematics_2bone",
+        "solve_arm_ik",
+        "compute_shoulder_stack_origins",
+        "get_arm_shoulder_origin",
+        "aim_arm_at_target",
+        "aim_multi_arm_targets",
+        "compute_shoulder_counter_twist",
+        "compute_secondary_recoil",
+        "blend_arm_retraction",
+        "solve_multi_arm_ik",
+        "apply_multi_arm_ik_targets",
+        "apply_multi_arm_limb_targets"
+      ],
+      "has_usage_notes": true,
+      "summary": "Studio-grade Human & Celestial Limb Articulation, 2-Bone IK & Hand Mudra Controller."
+    },
+    {
+      "module": "indic_caption_renderer",
+      "category": "episode_pipeline",
+      "line_count": 1231,
+      "status": "canonical",
+      "top_public_functions": [
+        "SubtitleCue",
+        "has_raqm_support",
+        "find_indic_font",
+        "list_available_indic_fonts",
+        "load_indic_font",
+        "detect_script",
+        "segment_script_runs",
+        "resolve_active_cue",
+        "validate_cue_timeline",
+        "measure_mixed_line",
+        "wrap_mixed_text",
+        "render_caption_overlay"
+      ],
+      "has_usage_notes": true,
+      "summary": "indic_caption_renderer.py — HarfBuzz/Pillow Regional Indic Subtitle & Multi-Cue Renderer."
+    },
+    {
+      "module": "inserts",
+      "category": "episode_pipeline",
+      "line_count": 599,
+      "status": "canonical",
+      "top_public_functions": [
+        "counter_bg",
+        "pan_scene",
+        "insert_aarti_flame"
+      ],
+      "has_usage_notes": false,
+      "summary": "inserts.py (v3.0) - close-up 'insert' shots with sculpted hand anatomy, subsurface shading, warm firelight bounce, and devotional temple aarti flame close-ups."
+    },
+    {
+      "module": "kinematic_motion_core",
+      "category": "character_rig_and_motion",
+      "line_count": 805,
+      "status": "canonical",
+      "top_public_functions": [
+        "anticipation_snap_follow",
+        "damped_bounce_height",
+        "squash_stretch_factors",
+        "squash_stretch_transform",
+        "solve_2bone_ik",
+        "secondary_cloth_ribbon",
+        "motion_smear_arc"
+      ],
+      "has_usage_notes": false,
+      "summary": "kinematic_motion_core.py — Cinema-Grade 2D/2.5D Animation Physics & Disney 12-Principles Core."
+    },
+    {
+      "module": "kit_core",
+      "category": "core_and_qa",
+      "line_count": 537,
+      "status": "canonical",
+      "top_public_functions": [
+        "safe_float",
+        "safe_int",
+        "clamp",
+        "clamp01",
+        "safe_phase",
+        "lerp",
+        "smoothstep",
+        "ease_out_cubic",
+        "hash01",
+        "norm_view",
+        "sanitize_uid",
+        "next_uid"
+      ],
+      "has_usage_notes": true,
+      "summary": "kit_core.py — Zero-Dependency Shared Leaf Primitives for Kit v71.0.0."
+    },
+    {
+      "module": "kit_registry",
+      "category": "core_and_qa",
+      "line_count": 4087,
+      "status": "canonical",
+      "top_public_functions": [
+        "discover_kit_modules",
+        "list_fx_themes",
+        "attach_fx",
+        "attach_fx_stack",
+        "list_weapon_summon_styles",
+        "list_fist_moves",
+        "list_selective_arm_moves",
+        "list_emotions",
+        "list_kick_moves",
+        "list_hit_reactions",
+        "list_defeat_animations",
+        "list_hit_and_defeat_animations"
+      ],
+      "has_usage_notes": true,
+      "summary": "kit_registry.py — Unified Extensibility & Plugin Registry (v37.0.0)"
+    },
+    {
+      "module": "kit_version",
+      "category": "core_and_qa",
+      "line_count": 51,
+      "status": "canonical",
+      "top_public_functions": [
+        "get_version"
+      ],
+      "has_usage_notes": true,
+      "summary": "kit_version.py — Single Version Source of Truth for Kit v71.0.0."
+    },
+    {
+      "module": "leg_combat_kicks",
+      "category": "combat_and_weapons",
+      "line_count": 4582,
+      "status": "canonical",
+      "top_public_functions": [
+        "kick_pose_dict",
+        "kick_fx_svg",
+        "kick_combat_frame",
+        "render_kick_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "leg_combat_kicks.py — Celestial Leg Movements & Kicking Combat Engine (Kit v26.0.0)."
+    },
+    {
+      "module": "living_idle_engine",
+      "category": "character_rig_and_motion",
+      "line_count": 3042,
+      "status": "canonical",
+      "top_public_functions": [
+        "resolve_lipsync_viseme",
+        "compute_mudra_sway",
+        "living_idle_pose_dict",
+        "resolve_devotional_preset",
+        "render_sacred_mudra_hand",
+        "living_idle_frame",
+        "render_living_idle_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "living_idle_engine.py — Living Idle Micro-Motion, Expressive Lip-Sync Visemes, Organic Blink & Upper-Lash Sweep, Sacred Mudra Micro-Sway & Cloth/Hair Breeze"
+    },
+    {
+      "module": "mace_seismic_fx",
+      "category": "combat_and_weapons",
+      "line_count": 4189,
+      "status": "canonical",
+      "top_public_functions": [
+        "mace_ground_shatter_frame",
+        "mace_heavy_swing_frame",
+        "mace_whirl_crater_frame",
+        "gada_overhead_clash_lock_frame",
+        "gada_whirlwind_uppercut_frame",
+        "gada_deflect_and_counter_frame",
+        "mace_seismic_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "mace_seismic_fx.py — Cinema-Grade Mace/Club Ground-Shatter & Seismic Combat Module."
+    },
+    {
+      "module": "multi_arm_combat",
+      "category": "combat_and_weapons",
+      "line_count": 4720,
+      "status": "canonical",
+      "top_public_functions": [
+        "classify_weapon",
+        "design_to_canvas",
+        "compute_weapon_tip_world",
+        "compute_torso_recoil",
+        "ravana_war_arms",
+        "weapon_arm_kinematics",
+        "apply_all_weapon_combat",
+        "apply_side_combat_fan",
+        "multi_arm_combat_frame",
+        "selective_arm_attack",
+        "multi_arm_unarmed_punch",
+        "multi_arm_grasp_choke"
+      ],
+      "has_usage_notes": true,
+      "summary": "multi_arm_combat.py — Cinema-Grade Multi-Arm Combat Physics & Staggered Weapon Choreography Engine."
+    },
+    {
+      "module": "myth_arch_kit",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 3751,
+      "status": "canonical",
+      "top_public_functions": [
+        "carved_temple_pillar",
+        "ornate_torana_arch",
+        "nagara_shikhara_spire",
+        "palace_jharokha_balcony",
+        "mandapa_pavilion",
+        "stone_ghat_steps",
+        "asura_spiked_fortress_wall",
+        "celestial_cloud_arch",
+        "banyan_sacred_tree",
+        "ashoka_blossom_tree",
+        "himalayan_snow_peak",
+        "lotus_pond_cluster"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_arch_kit.py — 32-Piece Reusable 2.5D Indian Mythology Architecture & Nature Component Kit"
+    },
+    {
+      "module": "myth_asura",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 3167,
+      "status": "canonical",
+      "top_public_functions": [
+        "bhala",
+        "dhal",
+        "chandrahasa",
+        "asura_khadga",
+        "asura_trishula",
+        "maha_khadga",
+        "naga_gada",
+        "hiranya_gada",
+        "dhuma_parashu",
+        "pattisha",
+        "maha_dhal",
+        "asura"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_asura.py: Iconic Asuras Character Engine (v61.0.0) — Ravana, Mahisha, Hiranyakashipu, Shumbha, Nishumbha, Bhasmasura, Kumbhakarna, Tarakasura, plus Devi..."
+    },
+    {
+      "module": "myth_backdrops",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 3652,
+      "status": "canonical",
+      "top_public_functions": [
+        "G",
+        "sky_grad",
+        "ground_grad",
+        "soft_cloud",
+        "ridge",
+        "peaks",
+        "sheet",
+        "cloud_band",
+        "pine",
+        "rock",
+        "haze",
+        "glow"
+      ],
+      "has_usage_notes": true,
+      "summary": "Episode backdrops in feature-film warm painterly cut-paper style (v2.3 - Round 2 10/10): atmospheric gradients, volumetric sunbeams & moonlight haze, sculpte..."
+    },
+    {
+      "module": "myth_battle",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 1749,
+      "status": "canonical",
+      "top_public_functions": [
+        "wheel",
+        "broken_chariot",
+        "shield",
+        "banner_pole",
+        "spear_down",
+        "helmet",
+        "battlefield",
+        "blood_drop",
+        "blood_splat",
+        "spark_clash",
+        "weapon_trail",
+        "dust_puff"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_battle.py: battlefield sets and per-frame effects for the Raktabija war (Devi Mahatmya ch.8; research in episodes/raktabija/RESEARCH.md)."
+    },
+    {
+      "module": "myth_beings",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 2489,
+      "status": "canonical",
+      "top_public_functions": [
+        "P",
+        "L",
+        "gem",
+        "pearls",
+        "curve",
+        "sheet",
+        "varaha",
+        "narasimha",
+        "shesha",
+        "naga",
+        "garuda",
+        "yaksha"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_beings.py (v3.0): museum-grade 2.5D cut-paper divine beings, battle avatars, and astras: Varaha, Narasimha, Shesha/Naga, Makara, Hamsa, Brahmastra, Pash..."
+    },
+    {
+      "module": "myth_cards",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 1717,
+      "status": "canonical",
+      "top_public_functions": [
+        "lotus8",
+        "frame",
+        "mountains",
+        "fortress",
+        "label",
+        "story_map",
+        "sun_wrap",
+        "title_card",
+        "render_all",
+        "shorts_title_card",
+        "chapter_card",
+        "outro_cta_card"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_cards.py: episode cards in Pattachitra style (framed floral border on hand-painted cream cotton parchment, bold flat bands, cut-paper layers, crayon out..."
+    },
+    {
+      "module": "myth_cast",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 2825,
+      "status": "canonical",
+      "top_public_functions": [
+        "MultiHead",
+        "HaloMulti",
+        "Raw",
+        "gandiva_bow",
+        "divya_bana",
+        "vijaya_bow",
+        "vasavi_shakti",
+        "bhima_gada",
+        "yudhishthira_shakti",
+        "halo_svg",
+        "ravana",
+        "vamana"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_cast.py (v68.0.0 Track C): Epic Heroes, Heroines, Sages & Mythic Cast — Full Front / 3/4 / Side Facial & Sacred Regalia Parity."
+    },
+    {
+      "module": "myth_court_extra",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 229,
+      "status": "canonical",
+      "top_public_functions": [
+        "veena",
+        "chamara",
+        "rishi",
+        "marut",
+        "gandharva",
+        "apsara_spec",
+        "apsara",
+        "chauri",
+        "court_crowd",
+        "render"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_court_extra.py: crowd for Indra's court (Sudharma / Pushkaramalini hall; Mahabharata Sabha Parva VII): seated rishis, Maruts, gandharvas with veena, aps..."
+    },
+    {
+      "module": "myth_deva",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 1628,
+      "status": "canonical",
+      "top_public_functions": [
+        "indra_vajra",
+        "indra_ankusha",
+        "agni_shakti",
+        "varuna_pasha",
+        "yama_pasha",
+        "surya_padma",
+        "danda",
+        "dhvaja",
+        "agni_jvala",
+        "nila_padma",
+        "soma_kalasha",
+        "ARMS2"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_deva.py: the devas who lose their offices to Shumbha and Nishumbha (Devi Mahatmya ch.5): Indra, Surya, Chandra, Agni, Vayu, Varuna, Kubera, Yama."
+    },
+    {
+      "module": "myth_devi",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 4051,
+      "status": "canonical",
+      "top_public_functions": [
+        "khadga",
+        "dhanush_d",
+        "dhanush",
+        "ghanta_d",
+        "ghanta",
+        "mudgara",
+        "kapala",
+        "rakshasa_head",
+        "khatvanga",
+        "pasha",
+        "trishula_d",
+        "chakra_d"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_devi.py: Devi Mahatmya episode elements (Raktabija): Chandika (Durga), Kali/Chamunda, Raktabija, plus their weapons."
+    },
+    {
+      "module": "myth_ds_elements",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 596,
+      "status": "canonical",
+      "top_public_functions": [
+        "twilight_ridge",
+        "thunder_sky",
+        "sunrise_valley",
+        "lotus_lake",
+        "cosmic_ocean",
+        "twin_thrones_mural",
+        "light_ribbons",
+        "mirror_shards",
+        "sanskrit_ripples",
+        "arrow_volley",
+        "ego_orbs"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_ds_elements.py - Devi Mahatmya Durga vs Shumbha backdrops and elemental overlays (v42.0.0)."
+    },
+    {
+      "module": "myth_ds_fight",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 412,
+      "status": "canonical",
+      "top_public_functions": [
+        "e3",
+        "seg",
+        "build",
+        "active",
+        "recoil",
+        "fighter",
+        "wrist",
+        "broken",
+        "impact",
+        "projectile"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_ds_fight.py - front-view fight choreography for Devi Mahatmya (Durga vs the Asuras)."
+    },
+    {
+      "module": "myth_ds_props",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 417,
+      "status": "canonical",
+      "top_public_functions": [
+        "crown",
+        "obsidian_bow",
+        "gauntlet_fist",
+        "spiked_club",
+        "lion_shield",
+        "spirit_burst",
+        "fg_depth",
+        "fallen_headgear"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_ds_props.py - Props, weapons, spirit burst, and foreground depth layers for Durga vs Shumbha (v42.0.0)."
+    },
+    {
+      "module": "myth_ds_scenes",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 584,
+      "status": "canonical",
+      "top_public_functions": [
+        "ember_plain",
+        "asura_hall",
+        "ash_plateau",
+        "crag_night",
+        "firelight_close",
+        "golden_void",
+        "modern_room",
+        "broken_arms_ground",
+        "dawn_break"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_ds_scenes.py - nine 2.5D cut-paper backdrops for the Devi Mahatmya Durga vs Shumbha episode."
+    },
+    {
+      "module": "myth_ds_thrones",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 234,
+      "status": "canonical",
+      "top_public_functions": [
+        "bevel",
+        "upgrade_asura_weapons",
+        "asura_throne"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_ds_thrones.py - Asura thrones and warm-bevel depth treatment for Asura weapons (v42.0.0)."
+    },
+    {
+      "module": "myth_ds_v25",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 230,
+      "status": "legacy",
+      "top_public_functions": [
+        "layer"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_ds_v25.py - Devi Mahatmya bridge to the v25-v42 multi-view celestial combat systems.",
+      "superseded_by": "myth_ds_fight"
+    },
+    {
+      "module": "myth_ep2",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 783,
+      "status": "canonical",
+      "top_public_functions": [
+        "Raw",
+        "kumuda",
+        "chandra",
+        "ch_mix",
+        "daksha",
+        "moon",
+        "shikhara",
+        "finial_flag",
+        "sanctum_lamp",
+        "panel",
+        "danda",
+        "gandiva"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_ep2.py: elements for Shiva Purana Ep 2 (the twelve Jyotirlingas): Chandra, Daksha, Dushana, the five Pandavas, moon disc, three shrines"
+    },
+    {
+      "module": "myth_fx_motion",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 822,
+      "status": "legacy",
+      "top_public_functions": [
+        "Rot",
+        "ease",
+        "eout",
+        "lerp",
+        "seg",
+        "stand_at",
+        "soldier",
+        "asura_frame",
+        "charge_frame",
+        "dust_front",
+        "clone_masters",
+        "clones_frame"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_fx_motion.py: short English-only motion tests (960x540, 12 fps, 3-4 s) for the Raktabija episode. Frames render via cairosvg fast-path (or optional Play...",
+      "superseded_by": "myth_motion_core"
+    },
+    {
+      "module": "myth_gods",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 4719,
+      "status": "canonical",
+      "top_public_functions": [
+        "HaloMulti",
+        "Raw",
+        "mix",
+        "kamandalu",
+        "japamala",
+        "ketaki",
+        "bansuri",
+        "modaka",
+        "brahma",
+        "vishnu",
+        "shiva",
+        "krishna"
+      ],
+      "has_usage_notes": true,
+      "summary": "Parametric 2.5D Hindu deities (Shiva, Vishnu, Brahma), Jyotirlingas, cosmic skies, and sacred props."
+    },
+    {
+      "module": "myth_indra",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 1535,
+      "status": "canonical",
+      "top_public_functions": [
+        "Set",
+        "indrasana",
+        "kalpavriksha",
+        "pc",
+        "rect",
+        "ell",
+        "cloud",
+        "tower",
+        "dome_hall",
+        "lamp",
+        "pillar",
+        "jali"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_indra.py: Indra's court in Amaravati (sources: Wikipedia Amaravati/Svarga, Drik Panchang, Puranic Encyclopaedia: Vaijayanta palace, Sudharma hall, Indra..."
+    },
+    {
+      "module": "myth_kubera",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 201,
+      "status": "canonical",
+      "top_public_functions": [
+        "nakula",
+        "dhana_thaili",
+        "kubera",
+        "kubera_on_pushpaka",
+        "render"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_kubera.py: Kubera, lord of wealth and lokapala of the north, seated in the Pushpaka vimana."
+    },
+    {
+      "module": "myth_motion",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 62,
+      "status": "legacy",
+      "top_public_functions": [],
+      "has_usage_notes": false,
+      "summary": "myth_motion.py: Backward-compatible facade for the mythology motion engine.",
+      "superseded_by": "myth_motion_core"
+    },
+    {
+      "module": "myth_motion_core",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 3013,
+      "status": "canonical",
+      "top_public_functions": [
+        "Clip",
+        "Sequence",
+        "Actor",
+        "ang",
+        "ease",
+        "lerp",
+        "blend",
+        "P",
+        "stage_multi_arm_profile",
+        "build_multi_arm_deity",
+        "build_multi_arm_combat_frame",
+        "build_vahana_combat_scene"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_motion_core.py: Core motion primitives, Clips, Actor, multi-arm & vahana orchestration (split from myth_motion.py for conflict-free merges)."
+    },
+    {
+      "module": "myth_motion_episodes",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 514,
+      "status": "canonical",
+      "top_public_functions": [
+        "mothers_assault_state",
+        "mothers_assault",
+        "mothers_assault_strip"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_motion_episodes.py: Episode-specific battle choreography sequences (split from myth_motion.py for conflict-free merges)."
+    },
+    {
+      "module": "myth_raktabija",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 26,
+      "status": "legacy",
+      "top_public_functions": [],
+      "has_usage_notes": false,
+      "summary": "myth_raktabija.py: Backward-compatible facade for Raktabija episode scenes and effects.",
+      "superseded_by": "myth_rk_scenes"
+    },
+    {
+      "module": "myth_regalia",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 3788,
+      "status": "canonical",
+      "top_public_functions": [
+        "item",
+        "P",
+        "gem",
+        "pearl",
+        "L",
+        "tube",
+        "beads",
+        "mir",
+        "at",
+        "bez",
+        "pal",
+        "kirita_makuta"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_regalia.py - REGALIA LIBRARY: crowns, jewellery, clothing and weapons that any god, goddess, asura or human Figure can wear or hold, chosen by name."
+    },
+    {
+      "module": "myth_rk_scenes",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 1625,
+      "status": "canonical",
+      "top_public_functions": [
+        "sm",
+        "scroll_bg",
+        "indra_court",
+        "gods_in_clouds",
+        "matrika_parade",
+        "iron_tide",
+        "kali_devour",
+        "weapon_spotlight",
+        "gods_exile",
+        "chandika_leap",
+        "kali_canopy",
+        "final_blows"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_rk_scenes.py (v42.0.0): Raktabija battle scene suite in warm Shin-chan crayon finish."
+    },
+    {
+      "module": "myth_shakti",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 3081,
+      "status": "canonical",
+      "top_public_functions": [
+        "akshamala",
+        "kamandalu",
+        "damaru",
+        "vel",
+        "gada",
+        "hala",
+        "musala",
+        "vajra",
+        "pustaka",
+        "nagapasha",
+        "ankusha",
+        "kukkuta"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_shakti.py: the Matrikas / shaktis of Devi Mahatmya ch.8 (Brahmani, Maheshvari, Kaumari, Vaishnavi, Varahi, Narasimhi, Aindri) AND Chandika, all from ONE"
+    },
+    {
+      "module": "myth_thrones",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 804,
+      "status": "canonical",
+      "top_public_functions": [
+        "throne",
+        "seated_on_throne",
+        "throne_sheet",
+        "side_view_throne"
+      ],
+      "has_usage_notes": false,
+      "summary": "myth_thrones.py: small golden thrones (bhadrasana / simhasana type, ornament only, never faces) for the devas of Indra's court."
+    },
+    {
+      "module": "myth_vahana",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 3932,
+      "status": "canonical",
+      "top_public_functions": [
+        "Mount",
+        "part",
+        "circ",
+        "eye",
+        "cloth",
+        "bulge",
+        "tube",
+        "blg",
+        "leg",
+        "paw",
+        "U",
+        "cl"
+      ],
+      "has_usage_notes": true,
+      "summary": "myth_vahana.py (v3.0): mounts (vahanas) of the goddesses and devas as richly layered 2.5D cut-paper side views"
+    },
+    {
+      "module": "mythic_env_impact_fx",
+      "category": "fx_and_sakuga",
+      "line_count": 4032,
+      "status": "canonical",
+      "top_public_functions": [
+        "shiva_tandava_stomp_frame",
+        "vajra_thunder_crater_frame",
+        "blade_ground_cleave_frame",
+        "divine_arrow_crater_frame",
+        "chakra_ground_carve_frame",
+        "birdseye_shockwave_crater_frame",
+        "mythic_env_impact_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "mythic_env_impact_fx.py — Signature Mythic Environmental & Earth-Shattering Impact FX Module."
+    },
+    {
+      "module": "nagapasha_fx",
+      "category": "combat_and_weapons",
+      "line_count": 1894,
+      "status": "canonical",
+      "top_public_functions": [
+        "braided_nagapasha_coil_svg",
+        "cobra_head_svg",
+        "mantra_seal_svg",
+        "venom_mist_svg",
+        "restraint_runes_svg",
+        "nagapasha_cast_and_bind_frame",
+        "front_nagapasha_lunge_frame",
+        "render_nagapasha_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "nagapasha_fx.py — Celestial Nagapasha Weapon & Astra FX System for Kit v37.0.0."
+    },
+    {
+      "module": "page_transitions",
+      "category": "transitions",
+      "line_count": 2559,
+      "status": "canonical",
+      "top_public_functions": [
+        "ease_transition",
+        "anime_katana_split_svg",
+        "anime_speed_whip_pan_svg",
+        "anime_ink_splash_bloom_svg",
+        "composite_anime_katana_split",
+        "composite_anime_speed_whip_pan",
+        "composite_anime_ink_splash_bloom",
+        "refresh_transition_registry",
+        "list_transitions",
+        "get_usage_notes",
+        "register_transition",
+        "unregister_transition"
+      ],
+      "has_usage_notes": true,
+      "summary": "page_transitions.py — Unified Storybook, Mythology & Anime Sakuga Page-Change Transitions (Kit v39.0.0)"
+    },
+    {
+      "module": "page_transitions_mythology",
+      "category": "transitions",
+      "line_count": 2281,
+      "status": "legacy",
+      "top_public_functions": [
+        "slash_split_cut_svg",
+        "composite_slash_split_cut",
+        "petal_curtain_wipe_svg",
+        "composite_petal_curtain_wipe",
+        "cloud_mist_wipe_svg",
+        "composite_cloud_mist_wipe",
+        "ink_brush_wipe_svg",
+        "composite_ink_brush_wipe",
+        "lotus_iris_bloom_svg",
+        "composite_lotus_iris_bloom",
+        "render_transition_svg",
+        "apply_mythology_transition"
+      ],
+      "has_usage_notes": true,
+      "summary": "page_transitions_mythology.py — 2.5D Hand-Drawn Warm-Crayon Mythology & Anime Scene Transitions",
+      "superseded_by": "page_transitions"
+    },
+    {
+      "module": "page_transitions_storybook",
+      "category": "transitions",
+      "line_count": 1891,
+      "status": "legacy",
+      "top_public_functions": [
+        "page_turn_curl_svg",
+        "composite_page_turn_curl",
+        "scroll_unroll_svg",
+        "composite_scroll_unroll",
+        "crayon_paper_tear_svg",
+        "composite_crayon_paper_tear",
+        "render_transition_svg",
+        "composite_transition"
+      ],
+      "has_usage_notes": true,
+      "summary": "page_transitions_storybook.py — 2.5D Hand-Drawn Warm-Crayon Storybook Page-Change Transitions.",
+      "superseded_by": "page_transitions"
+    },
+    {
+      "module": "palette_audit",
+      "category": "core_and_qa",
+      "line_count": 1640,
+      "status": "canonical",
+      "top_public_functions": [
+        "normalize_hex",
+        "hex_to_rgb",
+        "rgb_to_hex",
+        "hex_to_hsv",
+        "nearest_crayon_swatch",
+        "is_neon_rgb",
+        "is_cold_digital",
+        "is_fx_weapon_module",
+        "is_cold_cyan",
+        "is_harsh_pure_white",
+        "harmonize_hex",
+        "audit_svg_palette"
+      ],
+      "has_usage_notes": false,
+      "summary": "palette_audit.py — Crayon Color Palette Guardian & Harmonizer for kit_v30.0.0_sakuga_anime_fx_studio."
+    },
+    {
+      "module": "pose_blender",
+      "category": "character_rig_and_motion",
+      "line_count": 1970,
+      "status": "canonical",
+      "top_public_functions": [
+        "apply_easing",
+        "staggered_phase",
+        "shortest_angle_lerp",
+        "blend_pose_dicts",
+        "chain_pose_sequence",
+        "resolve_pose",
+        "compute_weight_shift_shadow",
+        "render_arm_transition_shimmer",
+        "pose_blend_frame",
+        "render_pose_blend_strip"
+      ],
+      "has_usage_notes": true,
+      "summary": "pose_blender.py -- Smooth Multi-Arm & Limb Pose Interpolation & Weight-Shift Dynamics Engine."
+    },
+    {
+      "module": "preview_room_builder",
+      "category": "core_and_qa",
+      "line_count": 2256,
+      "status": "canonical",
+      "top_public_functions": [
+        "discover_mp4_reels",
+        "transcode_mp4_batch_to_budget",
+        "discover_and_encode_comparisons",
+        "parse_changelog_timeline",
+        "introspect_kit_guidance",
+        "build_preview_room",
+        "main"
+      ],
+      "has_usage_notes": true,
+      "summary": "preview_room_builder.py — Permanent, Reusable, Auto-Discovering HTML Video & Image"
+    },
+    {
+      "module": "profile_cloth",
+      "category": "character_rig_and_motion",
+      "line_count": 2644,
+      "status": "canonical",
+      "top_public_functions": [
+        "extract_side_pose",
+        "dhoti_side",
+        "pallu_trail",
+        "should_auto_pair_sari_blouse",
+        "sari_side",
+        "kurta_side",
+        "blouse_side",
+        "shirt_side",
+        "tshirt_side",
+        "angarkha_side",
+        "trousers_side",
+        "pyjama_side"
+      ],
+      "has_usage_notes": false,
+      "summary": "profile_cloth.py - Anatomical S-curve side-view & 3/4-view Indian garments with dynamic cloth physics"
+    },
+    {
+      "module": "profile_hair",
+      "category": "character_rig_and_motion",
+      "line_count": 2377,
+      "status": "canonical",
+      "top_public_functions": [
+        "mix",
+        "head_landmarks",
+        "hair_back",
+        "hair_front",
+        "beard_side",
+        "accessories_side",
+        "headwear_side",
+        "side_mannequin",
+        "compose_head",
+        "sway_strip_svg",
+        "showcase_sheet_svg",
+        "showcase_sheet"
+      ],
+      "has_usage_notes": false,
+      "summary": "profile_hair.py (v4.0 - R8 Realistic Cranial Framing) - Side-View & 3/4-View Hair, Beards, Jewellery & Royal Headwear"
+    },
+    {
+      "module": "profile_rig",
+      "category": "character_rig_and_motion",
+      "line_count": 2173,
+      "status": "canonical",
+      "top_public_functions": [
+        "ProfileFigure",
+        "solve_2bone_ik",
+        "profile_head",
+        "walk_pose",
+        "turnaround_sheet"
+      ],
+      "has_usage_notes": false,
+      "summary": "profile_rig.py — Realistic Anatomical Side-View & 3/4-Profile Character Rig"
+    },
+    {
+      "module": "projectile_engine",
+      "category": "combat_and_weapons",
+      "line_count": 5675,
+      "status": "canonical",
+      "top_public_functions": [
+        "ProjectileSpec",
+        "ProjectileKinematics",
+        "register_weapon",
+        "get_weapon_spec",
+        "get_front_phase_info",
+        "get_phase_info",
+        "get_ricochet_schedule",
+        "get_ricochet_phase_info",
+        "compute_projectile_trajectory",
+        "compute_ricochet_trajectory",
+        "weapon_prop_family",
+        "resolve_canon_actor"
+      ],
+      "has_usage_notes": false,
+      "summary": "projectile_engine.py — Unified Thrown-Weapon Attack, Multi-Target Ricochet & Return Physics Engine."
+    },
+    {
+      "module": "propslib",
+      "category": "character_rig_and_motion",
+      "line_count": 833,
+      "status": "canonical",
+      "top_public_functions": [
+        "plate",
+        "glass",
+        "book",
+        "phone",
+        "umbrella",
+        "bat",
+        "ladle",
+        "bag",
+        "kamandalu",
+        "palm_manuscript",
+        "japa_mala",
+        "aarti_thali"
+      ],
+      "has_usage_notes": false,
+      "summary": "propslib.py (v3.0) - everyday & Indian mythological/devotional props with grip anchors."
+    },
+    {
+      "module": "pushpaka_vimana_fx",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 3110,
+      "status": "canonical",
+      "top_public_functions": [
+        "pushpaka_vimana_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "Pushpaka Vimana (Celestial Flying Palace Chariot) Animation Module."
+    },
+    {
+      "module": "raktabija_scenes",
+      "category": "mythology_cast_and_scenes",
+      "line_count": 948,
+      "status": "legacy",
+      "top_public_functions": [
+        "e3",
+        "seg",
+        "lotus_pond_dawn",
+        "temple_frieze",
+        "split_sky",
+        "seed_card",
+        "ground_ignite",
+        "brow_birth",
+        "radiance_merge",
+        "absorb_end",
+        "frame",
+        "render_sheet"
+      ],
+      "has_usage_notes": false,
+      "summary": "raktabija_scenes.py: Raktabija episode scene & effect builders (split from myth_raktabija.py for conflict-free merges).",
+      "superseded_by": "myth_rk_scenes"
+    },
+    {
+      "module": "saree_kick_drape_fx",
+      "category": "combat_and_weapons",
+      "line_count": 1765,
+      "status": "canonical",
+      "top_public_functions": [
+        "render_saree_kick_pleats",
+        "render_pallu_motion_trail",
+        "render_payal_strike_glint",
+        "saree_martial_kick_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "saree_kick_drape_fx.py — Female Saree & Pallu Martial Drape Physics Module (Kit v41.0.0)."
+    },
+    {
+      "module": "scene_composer",
+      "category": "scenes_and_camera",
+      "line_count": 4526,
+      "status": "canonical",
+      "top_public_functions": [
+        "SceneComposer",
+        "render_living_environment",
+        "quick_scene",
+        "render_backdrop_png_cached",
+        "cache_info",
+        "clear_cache",
+        "render_storybook_chapter_card"
+      ],
+      "has_usage_notes": false,
+      "summary": "scene_composer.py — Living Extensible 2.5D Scene & Parallax Backdrop Engine (v16.0.0)."
+    },
+    {
+      "module": "scenery",
+      "category": "scenes_and_camera",
+      "line_count": 955,
+      "status": "canonical",
+      "top_public_functions": [
+        "rng",
+        "hexmix",
+        "lin",
+        "rad",
+        "contact_shadows",
+        "figure_rim_glow",
+        "cast_ground_shadow",
+        "bounce_pool",
+        "volumetric_rays",
+        "persp_tiles",
+        "bricks",
+        "grain"
+      ],
+      "has_usage_notes": false,
+      "summary": "scenery.py (v2.3 - Round 2 10/10) - building blocks for layered, lit, textured backgrounds in the muted warm crayon palette."
+    },
+    {
+      "module": "selective_arm_control",
+      "category": "combat_and_weapons",
+      "line_count": 7406,
+      "status": "canonical",
+      "top_public_functions": [
+        "selective_arm_attack",
+        "multi_arm_unarmed_punch",
+        "multi_arm_grasp_choke",
+        "multi_arm_two_hand_bow",
+        "apply_arm_retraction",
+        "arm_retraction_shimmer_svg",
+        "manifest_extra_arms",
+        "apply_per_arm_directives",
+        "per_arm_control_frame",
+        "retract_extra_arms_frame",
+        "epic_lotus_socket_bloom_svg",
+        "manifest_epic_arms_fan"
+      ],
+      "has_usage_notes": true,
+      "summary": "selective_arm_control.py — Independent Per-Arm Control & Unarmed Modes for Multi-Arm Deities."
+    },
+    {
+      "module": "sets",
+      "category": "scenes_and_camera",
+      "line_count": 2039,
+      "status": "canonical",
+      "top_public_functions": [
+        "ashram_mist",
+        "ashram_clearing",
+        "banyan_tree",
+        "rishi_hut",
+        "tulsi_vrindavan",
+        "havan_kund",
+        "distant_spires",
+        "gurukul_cloister",
+        "gurukul_eaves",
+        "sandstone_courtyard",
+        "sandstone_pillar",
+        "gurukul_shade_tree"
+      ],
+      "has_usage_notes": false,
+      "summary": "sets.py (v2.4) - locations assembled from components.py via layouts + quick_set() modular builder."
+    },
+    {
+      "module": "sfx_mixer",
+      "category": "audio_and_sfx",
+      "line_count": 2024,
+      "status": "canonical",
+      "top_public_functions": [
+        "list_sfx",
+        "register_sfx",
+        "synthesize_sfx",
+        "save_sfx_wav",
+        "extract_auto_sfx_cues",
+        "mix_episode_audio"
+      ],
+      "has_usage_notes": false,
+      "summary": "Procedural copyright-free Indian mythology & anime SFX synthesis and audio mixer."
+    },
+    {
+      "module": "shastra_vidya_martial_arts",
+      "category": "combat_and_weapons",
+      "line_count": 1693,
+      "status": "canonical",
+      "top_public_functions": [
+        "list_martial_movesets",
+        "martial_move_pose_dict",
+        "martial_move_fx_svg",
+        "martial_arts_move_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "shastra_vidya_martial_arts.py — Authentic Indian Martial Arts Movesets Module."
+    },
+    {
+      "module": "shots",
+      "category": "episode_pipeline",
+      "line_count": 2701,
+      "status": "canonical",
+      "top_public_functions": [
+        "compute_group_layout",
+        "check_group_overlaps",
+        "room_bg",
+        "table_fg",
+        "handheld_drift",
+        "camera_move",
+        "camera_wrap",
+        "dolly_zoom",
+        "dolly_zoom_transform",
+        "dedupe_svg_defs",
+        "dutch_tilt",
+        "rack_focus_layers"
+      ],
+      "has_usage_notes": false,
+      "summary": "shots.py - episode building blocks: scalable room set (720p/1080p), anti-overlap group shots, safe-area close-ups, cinematic camera moves (pan/dolly/handheld..."
+    },
+    {
+      "module": "side_body_anatomy",
+      "category": "character_rig_and_motion",
+      "line_count": 1693,
+      "status": "canonical",
+      "top_public_functions": [
+        "infer_body_type",
+        "build_side_torso_svg",
+        "build_tq_torso_svg",
+        "build_torso_svg",
+        "get_torso_anchors",
+        "build_anatomy_showcase_svg"
+      ],
+      "has_usage_notes": false,
+      "summary": "side_body_anatomy.py — Studio-Grade Realistic Side & 3/4 Human Torso, S-Curve Spine"
+    },
+    {
+      "module": "side_eye_mouth",
+      "category": "character_rig_and_motion",
+      "line_count": 1752,
+      "status": "canonical",
+      "top_public_functions": [
+        "side_brow_svg",
+        "side_eye_svg",
+        "tmj_rotate",
+        "get_side_mouth_kinematics",
+        "side_mouth_svg",
+        "ear_jewelry_anchor",
+        "side_ear_svg",
+        "build_studio_sheet_svg",
+        "render_studio_sheet_png"
+      ],
+      "has_usage_notes": false,
+      "summary": "side_eye_mouth.py — Studio-Grade Side-Profile Eyes, Brows, Ears & TMJ Jaw-Hinged Lips."
+    },
+    {
+      "module": "side_face_anatomy",
+      "category": "character_rig_and_motion",
+      "line_count": 2813,
+      "status": "canonical",
+      "top_public_functions": [
+        "infer_face_profile",
+        "compute_side_head_metrics",
+        "build_side_head_paths",
+        "build_side_face_shading",
+        "build_side_neck_svg",
+        "build_side_ear_svg",
+        "build_side_hairline_svg",
+        "build_side_forehead_mark_svg",
+        "build_side_eye_brow_svg",
+        "build_side_nose_wing_svg",
+        "build_side_mouth_svg",
+        "build_side_tusk_svg"
+      ],
+      "has_usage_notes": false,
+      "summary": "side_face_anatomy.py — Studio-Grade Realistic Side-Profile & 3/4 Head Anatomy Engine"
+    },
+    {
+      "module": "side_limbs_hands",
+      "category": "character_rig_and_motion",
+      "line_count": 1409,
+      "status": "canonical",
+      "top_public_functions": [
+        "far_depth_color",
+        "far_depth_skin",
+        "resolve_skin",
+        "solve_2bone_ik",
+        "side_hand_svg",
+        "side_arm_svg",
+        "foot_contact_ankle_y",
+        "side_foot_svg",
+        "side_leg_svg"
+      ],
+      "has_usage_notes": false,
+      "summary": "side_limbs_hands.py — Studio-Grade Anatomical Side-Profile Limbs, Curved Calves, Hands & Feet."
+    },
+    {
+      "module": "test_combat_fx_extensibility",
+      "category": "tests",
+      "line_count": 986,
+      "status": "test",
+      "top_public_functions": [
+        "CheckResult",
+        "validate_svg_markup",
+        "check_builtin_fight_recipes",
+        "check_fight_recipe_plugin_lifecycle",
+        "check_fx_layer_plugin_lifecycle",
+        "check_playbook_and_registry_discovery",
+        "check_strict_palette_gate",
+        "run_suite",
+        "main"
+      ],
+      "has_usage_notes": true,
+      "summary": "Extensibility & Combat FX Verification Test Script"
+    },
+    {
+      "module": "test_full_kit",
+      "category": "tests",
+      "line_count": 12388,
+      "status": "test",
+      "top_public_functions": [
+        "CheckResult",
+        "FullKitQA",
+        "main"
+      ],
+      "has_usage_notes": false,
+      "summary": "Rigorous Full-Kit Regression & Stress Test Suite (Round 22 / v25.0.0)"
+    },
+    {
+      "module": "test_sfx_mixer_rigorous",
+      "category": "tests",
+      "line_count": 1000,
+      "status": "test",
+      "top_public_functions": [
+        "CheckResult",
+        "run_test_1_presets",
+        "run_test_2_auto_cues",
+        "run_test_3_multirate_mix",
+        "run_test_4_render_mp4_e2e",
+        "main"
+      ],
+      "has_usage_notes": false,
+      "summary": "Rigorous Audio & SFX QA Test Suite for Kit v20.0.0 (`sfx_mixer.py` & `EpisodeDirector`)."
+    },
+    {
+      "module": "testfigs",
+      "category": "tests",
+      "line_count": 20,
+      "status": "test",
+      "top_public_functions": [
+        "make"
+      ],
+      "has_usage_notes": false,
+      "summary": "testfigs.py - four generic test figures (kid_f, kid_m, elder_f, adult_m) used to check scale/shadows in backgrounds and sheets."
+    },
+    {
+      "module": "trident_360_combat",
+      "category": "combat_and_weapons",
+      "line_count": 3504,
+      "status": "canonical",
+      "top_public_functions": [
+        "trident_360_state",
+        "render_trident_360_fx",
+        "trident_360_frame",
+        "render_trident_360_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "trident_360_combat.py — Trident 360-Degree Rotation, Hip-Leads-Shoulder Bilateral Kinematics, 12 Hz On-Twos Smears & Face-Safe Restraint (Kit v67.0.0)."
+    },
+    {
+      "module": "universal_fx_binder",
+      "category": "fx_and_sakuga",
+      "line_count": 2377,
+      "status": "canonical",
+      "top_public_functions": [
+        "resolve_entity_anchors",
+        "attach_fx",
+        "attach_fx_stack",
+        "render_universal_attachment_demo"
+      ],
+      "has_usage_notes": true,
+      "summary": "universal_fx_binder.py — Universal Crayon & Sakuga Anime FX Attachment Binder (Kit v46.0.0)"
+    },
+    {
+      "module": "vahana_combat",
+      "category": "mounts_and_flight",
+      "line_count": 6180,
+      "status": "canonical",
+      "top_public_functions": [
+        "vahana_attack_svg",
+        "vahana_attack_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "vahana_combat.py — Vahana Combat & Divine Mount Attack Engine (kit_v12.0.0_vahana_multiarm_studio)."
+    },
+    {
+      "module": "vahana_motion",
+      "category": "mounts_and_flight",
+      "line_count": 9154,
+      "status": "canonical",
+      "top_public_functions": [
+        "AnimatedMount",
+        "MountedVahana",
+        "compute_mount_scale",
+        "animate_aquatic",
+        "animate_quadruped",
+        "animate_bird",
+        "mounted_motion_frame",
+        "mount_with_rider",
+        "mounted_combat_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "vahana_motion.py: Multi-view articulated mount (vahana) locomotion & synchronized rider-vahana"
+    },
+    {
+      "module": "vajra_sky_storm_fx",
+      "category": "combat_and_weapons",
+      "line_count": 1438,
+      "status": "canonical",
+      "top_public_functions": [
+        "render_sky_lightning_deluge_svg",
+        "vajra_sky_storm_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "Indra's Sky-Throw Vajra Lightning Storm FX Module (v70.0.0)."
+    },
+    {
+      "module": "virtual_camera",
+      "category": "episode_pipeline",
+      "line_count": 1594,
+      "status": "canonical",
+      "top_public_functions": [
+        "PlaneSpec",
+        "CameraPose",
+        "CameraMove",
+        "BackdropCache",
+        "CameraRig",
+        "evaluate_easing",
+        "list_camera_presets",
+        "get_camera_preset",
+        "enforce_warm_crayon_gamut_fast_pil",
+        "apply_plane_dof_blur",
+        "apply_directional_motion_blur_pil",
+        "apply_fast_warm_halation_pil"
+      ],
+      "has_usage_notes": true,
+      "summary": "virtual_camera.py — Unified 2.5D Multi-Plane Virtual Camera, Parallax Rig & Fast Cached-Backdrop Pan/Zoom/Bloom (v71.0.0)."
+    },
+    {
+      "module": "war_crowd_engine",
+      "category": "combat_and_weapons",
+      "line_count": 5934,
+      "status": "canonical",
+      "top_public_functions": [
+        "compute_chariot_bow_anchor",
+        "draw_war_chariot_ratha",
+        "draw_army_crowd_layer",
+        "render_epic_chariot_battle_scene",
+        "aerial_battlefield_frame",
+        "birdseye_chariot_convoy_frame",
+        "render_war_crowd_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "war_crowd_engine.py — 2.5D Shin-chan Warm-Crayon Animated War Chariots (Ratha)"
+    },
+    {
+      "module": "weapon_archery",
+      "category": "combat_and_weapons",
+      "line_count": 2884,
+      "status": "canonical",
+      "top_public_functions": [
+        "side_arm_ik",
+        "front_arm_ik",
+        "front_arm_joints_design",
+        "build_kneeling_legs",
+        "build_front_stance_legs",
+        "render_celestial_bow",
+        "render_celestial_arrow",
+        "rapid_arrow_volley",
+        "brahmastra_invoke",
+        "pashupata_summon",
+        "kneeling_snipe_shot",
+        "render_archer"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_archery.py — Lane 12: Front-View + 3/4-View + Side-View Indian Archery & Celestial Astras."
+    },
+    {
+      "module": "weapon_blades",
+      "category": "combat_and_weapons",
+      "line_count": 3434,
+      "status": "canonical",
+      "top_public_functions": [
+        "arm_joints_for_view",
+        "weapon_point_design",
+        "solve_side_arm_ik",
+        "solve_general_arm_ik",
+        "build_front_legs",
+        "get_sword_variant",
+        "render_sword_arsenal_sheet",
+        "blade_asset_svg",
+        "khadga_combo",
+        "khadga_flourish_salute",
+        "khadga_shield_guard",
+        "parashu_cleave"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_blades.py — Divine Sword, Khadga, Parashu & Twin-Blade Mastery Movements."
+    },
+    {
+      "module": "weapon_blunt_vajra",
+      "category": "combat_and_weapons",
+      "line_count": 3904,
+      "status": "canonical",
+      "top_public_functions": [
+        "storm_backdrop",
+        "gada_shoulder_to_swing",
+        "gada_ground_smash",
+        "gada_windmill_whirl",
+        "vajra_thunder_strike",
+        "vajra_hurl",
+        "blunt_frame",
+        "gada_kaumodaki_svg",
+        "gada_hero_svg",
+        "gada_spiked_svg",
+        "vajra_indra_svg",
+        "khatvanga_svg"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_blunt_vajra.py — Heavy Gada (Mace) & Vajra (Thunderbolt) Divine Weapon Mastery."
+    },
+    {
+      "module": "weapon_break_and_drops",
+      "category": "combat_and_weapons",
+      "line_count": 3115,
+      "status": "canonical",
+      "top_public_functions": [
+        "normalize_view",
+        "build_weapon_svg",
+        "build_headwear_svg",
+        "render_falling_weapon",
+        "render_falling_headwear",
+        "render_weapon_break",
+        "render_drops_and_breaks_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_break_and_drops.py — Falling Weapons, Falling Headwear/Props & Weapon-Breaking Physics."
+    },
+    {
+      "module": "weapon_chakra",
+      "category": "combat_and_weapons",
+      "line_count": 3009,
+      "status": "canonical",
+      "top_public_functions": [
+        "golden_fire_halo",
+        "spinning_chakra",
+        "kala_chakra",
+        "vajra_chakra",
+        "sudarshana_chakra_prop",
+        "kala_chakra_prop",
+        "vajra_chakra_prop",
+        "register_museum_chakra_props",
+        "raised_index_hand",
+        "cast_golden_light",
+        "spiral_ribbon_trail",
+        "orbit_arc_ribbon"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_chakra.py - Divine Sudarshana Chakra & High-Speed Discus Rotation Mastery."
+    },
+    {
+      "module": "weapon_choreography_v37",
+      "category": "combat_and_weapons",
+      "line_count": 4877,
+      "status": "legacy",
+      "top_public_functions": [
+        "choreography_state",
+        "weapon_choreography_frame",
+        "trishula_overhead_earth_slam",
+        "spear_overhead_earth_slam",
+        "khadga_figure8_crescent",
+        "gada_whirl_meteor_slam",
+        "chakra_orbit_launch",
+        "multiarm_weapon_handoff",
+        "khanda_heavy_cleave",
+        "talwar_cavalry_draw_slash",
+        "gada_yuddha_mandala_spin",
+        "parashu_whirling_throw"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_choreography_v37.py — Cinematic Multi-Arm, Hand-Off & Showpiece Weapon Choreography (Kit v46.0.0).",
+      "superseded_by": "shastra_vidya_martial_arts"
+    },
+    {
+      "module": "weapon_elemental_aura",
+      "category": "combat_and_weapons",
+      "line_count": 2359,
+      "status": "canonical",
+      "top_public_functions": [
+        "weapon_elemental_aura",
+        "wrap_weapon_with_aura",
+        "render_weapon_aura_catalog_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_elemental_aura.py — Hand-Drawn 2.5D Shin-chan Warm-Crayon Grainy Weapon-Attached Elemental Auras."
+    },
+    {
+      "module": "weapon_families",
+      "category": "combat_and_weapons",
+      "line_count": 2085,
+      "status": "canonical",
+      "top_public_functions": [
+        "list_weapon_families",
+        "get_weapon_family",
+        "list_family_effects",
+        "get_weapon_profile",
+        "register_custom_weapon",
+        "render_weapon_family_fx",
+        "render_weapon_families_showcase_sheet"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_families.py — Reusable, Customizable Weapon-Family FX Architecture (v38.0.0)"
+    },
+    {
+      "module": "weapon_hand_sync",
+      "category": "combat_and_weapons",
+      "line_count": 4099,
+      "status": "canonical",
+      "top_public_functions": [
+        "get_weapon_return_policy",
+        "solve_arm_ik_world",
+        "apply_fk_arm_pose",
+        "compute_synced_hand_anchor",
+        "weapon_throw_and_return_frame",
+        "ensure_multiarm_rig",
+        "compute_multiarm_hand_anchors",
+        "render_finger_wrap_clasp",
+        "multiarm_hand_locked_frame",
+        "multi_arm_hand_sync_frame",
+        "compute_weapon_swap_state",
+        "weapon_hand_swap_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_hand_sync.py — Universal Multi-Arm & Two-Hand Weapon Hand-Sync, Dynamic Grip/Swap & Return-Policy Engine (Kit v48.0.0)."
+    },
+    {
+      "module": "weapon_polearms",
+      "category": "combat_and_weapons",
+      "line_count": 3564,
+      "status": "canonical",
+      "top_public_functions": [
+        "side_arm_joints_v9",
+        "side_arm_ik",
+        "front_arm_joints",
+        "front_arm_ik",
+        "build_front_legs",
+        "polearm_asset_svg",
+        "trishula_spin_flourish",
+        "trishula_earth_plant",
+        "trishula_forward_thrust",
+        "vel_javelin_throw",
+        "vel_spin_thrust",
+        "bhala_sweep_thrust"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_polearms.py — Divine Polearm, Trishula, Vel/Shakti Spear & Bhala Choreography"
+    },
+    {
+      "module": "weapon_sacred",
+      "category": "combat_and_weapons",
+      "line_count": 3206,
+      "status": "canonical",
+      "top_public_functions": [
+        "pasha_lasso_whirl",
+        "shankha_blow_call",
+        "damaru_cosmic_beat",
+        "ankusha_command",
+        "nagapasha_serpent_bind",
+        "sacred_backdrop",
+        "sacred_frame",
+        "render_sacred_weapon"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_sacred.py — Sacred Non-Blade Divine Weapons Choreography for Indian Mythology 2D Animation."
+    },
+    {
+      "module": "weapon_summon_fx",
+      "category": "combat_and_weapons",
+      "line_count": 2841,
+      "status": "canonical",
+      "top_public_functions": [
+        "build_weapon_svg",
+        "compute_summon_timing",
+        "resolve_figure_palm_anchor",
+        "render_weapon_summon_effect",
+        "summon_weapon_by_name",
+        "render_weapon_summon_catalog_sheet",
+        "weapon_summon_frame"
+      ],
+      "has_usage_notes": true,
+      "summary": "weapon_summon_fx.py — Hand-Drawn 2.5D Shin-chan Warm-Crayon Magical Weapon Summon & Dismiss Studio."
+    }
+  ]
+}

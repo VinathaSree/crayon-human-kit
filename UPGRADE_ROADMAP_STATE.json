@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0.0",
+  "plan_source": "Anime Episode Kit Upgrade Plan.pdf (33-page strangler-fig architecture)",
+  "initialized_at": "2026-12-08",
+  "base_kit_version": "114.0.0",
+  "current_kit_version": "123.0.0",
+  "drive_folders": {
+    "kit_releases_folder_id": "1LJjbjJywgWJOZAb6UJXuAQyedyrI-8Rr",
+    "production_videos_folder_id": "1IjrT_2ZIKCoV8wcKQvNvT8LlQYE0uLb9"
+  },
+  "phase_0_verified_baselines": {
+    "status": "completed",
+    "completed_at": "2026-12-08",
+    "codebase": {
+      "total_py_files": 222,
+      "total_py_bytes": 24608273,
+      "active_from_episode_studio": 101,
+      "legacy_only": 19,
+      "entry_point_only": 3,
+      "completely_orphaned": 99,
+      "active_version_stamped_keep": [
+        "arm_cuffs_v98.py",
+        "clothes_variety_v98.py",
+        "headwear_library_v98.py",
+        "myth_ep2.py"
+      ],
+      "orphaned_version_stamped_archive": [
+        "myth_ds_v25.py",
+        "weapon_choreography_v37.py",
+        "examples/shiva_ep1_video.py",
+        "examples/shiva_ep2_mix.py"
+      ],
+      "mythology_ip_files_for_pack": 69,
+      "mythology_ip_bytes": 8525371
+    },
+    "performance_and_vm": {
+      "cpu": "2 vCPUs (AMD EPYC 9B45, AVX2+AVX-512)",
+      "ram_gib": 7.8,
+      "gpu": "none (CPU-only VM; Mesa Lavapipe software Vulkan only, no libEGL.so)",
+      "ffmpeg_version": "5.1.9",
+      "ffmpeg_verified_filters": [
+        "xfade",
+        "tpad",
+        "loudnorm",
+        "sidechaincompress",
+        "ass",
+        "subtitles",
+        "highpass"
+      ],
+      "libass_harfbuzz_fribidi": true,
+      "noto_devanagari_and_indic_fonts_installed": true,
+      "already_pipes_raw_rgb24_to_ffmpeg": true,
+      "render_cache_engine_wired_in_episode_studio": false,
+      "rama_720p_2w_ms_per_frame": 118.6,
+      "rama_1080p_2w_ms_per_frame": 198.71,
+      "avg_svg_kb": 167.72,
+      "cairosvg_pil_overhead_pct": 96.9
+    },
+    "audio_and_subtitles": {
+      "audio_master_has_2pass_loudnorm_and_sidechain": true,
+      "episode_studio_calls_audio_master": false,
+      "episode_studio_subtitle_renderer": "PIL DejaVuSans-Bold.ttf (broken Devanagari conjuncts)",
+      "multi_character_dialogue_stems": false,
+      "kuchipaku_3_shape_quantized": false,
+      "examples_skeletal_pose_pct": 0.0
+    },
+    "discovery_surface": {
+      "core_5_files_bytes": 708814,
+      "core_5_files_est_tokens": 186530,
+      "all_6_with_changelog_bytes": 979119,
+      "all_6_with_changelog_est_tokens": 257663,
+      "target_12_tool_facade_tokens": 3500
+    }
+  },
+  "milestones": [
+    {
+      "id": "P1.1",
+      "phase": 1,
+      "title": "Typed 4-Level Episode DSL, 180-Deg Continuity Solver, SHA-256 Shot Cache, OTIO Exporter & 12-Tool Agent Facade",
+      "target_version": "115.0.0",
+      "status": "completed",
+      "vm_runnable": true,
+      "deliverables": [
+        "anime_dsl.py",
+        "continuity_solver.py",
+        "content_cache.py",
+        "otio_timeline.py",
+        "agent_facade.py",
+        "tests/test_phase1_dsl_continuity.py",
+        "tests/test_phase1_cache_otio.py",
+        "tests/test_phase1_agent_facade.py"
+      ],
+      "exit_gate": "All unit tests pass; agent_facade.py --list-tools --json <= 4000 tokens; 180-deg flip & shattered-prop regressions rejected pre-render; deterministic 16-hex SHA-256 keys; valid .otio + xfade/tpad math.",
+      "completed_at": "2026-12-08",
+      "verified_metrics": {
+        "unit_tests_passed": 31,
+        "unit_tests_total": 31,
+        "facade_tool_count": 12,
+        "facade_schema_bytes": 5833,
+        "facade_estimated_tokens": 1535.0,
+        "discovery_token_reduction_vs_core5": "121.5x",
+        "discovery_token_reduction_vs_all6": "167.9x"
+      }
+    },
+    {
+      "id": "P1.2",
+      "phase": 1,
+      "title": "Wire Audio Mastering (2-Pass EBU R128 + Sidechain Ducking), HarfBuzz libass Indic Subtitles & Shot Cache into EpisodeStudio",
+      "target_version": "116.0.0",
+      "status": "completed",
+      "vm_runnable": true,
+      "deliverables": [
+        "Wire audio_master.master_episode_audio() (with 85Hz HPF, tuned sidechaincompress, 48kHz SFX) into episode_studio.py",
+        "Replace PIL DejaVuSans burn-in with UTF-8 .ass generator + FFmpeg libass/HarfBuzz Noto Sans Indic rendering",
+        "Wire content_cache.py + FrameLayerCache into episode_studio.py and agent_facade.py shot_render",
+        "Unit + integration test rendering a short Hindi/English Devanagari clip verifying -14 LUFS & crisp conjuncts"
+      ],
+      "exit_gate": "Audio passes EBU R128 -14 LUFS +/- 0.5 LU; Devanagari conjuncts visually verified via view_file; cache hit speedup >= 3x on repeated shot render.",
+      "completed_at": "2026-12-08",
+      "verified_metrics": {
+        "unit_tests_passed": 17,
+        "all_phase1_tests_passed": 48,
+        "audio_youtube_14lufs_measured": -13.98,
+        "audio_youtube_true_peak_db": -6.73,
+        "audio_vod_16lufs_measured": -16.0,
+        "audio_broadcast_23lufs_measured": -23.0,
+        "libass_devanagari_visually_verified": true,
+        "libass_pure_black_white_pixels": 0,
+        "frame_cache_warm_mem_speedup_x": 299.5,
+        "frame_cache_warm_disk_speedup_x": 117.7,
+        "episode_studio_e2e_cold_s": 8.43,
+        "episode_studio_e2e_warm_s": 6.8
+      }
+    },
+    {
+      "id": "P1.3",
+      "phase": 1,
+      "title": "resvg Drop-In Rasterizer Acceleration & Fast Animatic/Shot-Patch End-to-End Verification",
+      "target_version": "117.0.0",
+      "status": "completed",
+      "vm_runnable": true,
+      "deliverables": [
+        "Add optional resvg fast rasterizer backend in parallel_vector_renderer.py with transparent cairosvg fallback",
+        "Benchmark resvg vs cairosvg on 12-frame rama pose-to-pose at 720p/1080p",
+        "Complete end-to-end Step 7 stress-test via agent_facade.py alone (6-cut two-character scene with shot_patch single-shot invalidation)"
+      ],
+      "exit_gate": "Measured rasterization speedup logged; 6-cut two-character scene passes continuity_solver, shot_patch invalidates only 1 shot, 0 pure black/white pixels.",
+      "completed_at": "2026-12-08",
+      "verified_metrics": {
+        "all_phase1_tests_passed": 55,
+        "p13_resvg_tests_passed": 5,
+        "p13_facade_stress_tests_passed": 2,
+        "cairosvg_540_ms_per_frame": 77.6,
+        "resvg_540_ms_per_frame": 223.4,
+        "cairosvg_720p_ms_per_frame": 127.4,
+        "resvg_720p_ms_per_frame": 558.0,
+        "empirical_default_backend": "cairosvg (3x faster on 167KB SVGs; resvg kept opt-in with crayon filter strip)",
+        "step7_6cut_facade_stress_passed": true,
+        "shot_patch_cache_preservation": "5/6 shots cached on 1-shot edit"
+      }
+    },
+    {
+      "id": "P1.4",
+      "phase": 1,
+      "title": "IP Decoupling into packs/indic_mythology/, Dead File Archival & Dual-Profile Style Guardian",
+      "target_version": "118.0.0",
+      "status": "completed",
+      "vm_runnable": true,
+      "deliverables": [
+        "Create packs/indic_mythology/ with backward-compatible import shims for the 28 active mythology modules and relocate orphaned mythology modules",
+        "Archive 4 confirmed orphaned version-stamped files (myth_ds_v25.py, weapon_choreography_v37.py, shiva_ep1_video.py, shiva_ep2_mix.py)",
+        "Add dual-profile mode ('warm_crayon' vs 'theatrical_anime') to shinchan_style_guardian.py so iro-tore, variable ink, and cool lighting pass cleanly in theatrical mode"
+      ],
+      "exit_gate": "All existing episode_studio.py tests + backward-compat imports pass; zero broken imports; kit ZIP size stays < 6.4 MB.",
+      "completed_at": "2026-12-08",
+      "verified_metrics": {
+        "all_phase1_tests_passed": 72,
+        "p14_pack_decoupling_tests_passed": 8,
+        "p14_style_guardian_tests_passed": 9,
+        "mythology_modules_relocated_to_pack": 59,
+        "legacy_version_stamped_files_archived": 4,
+        "active_version_stamped_files_preserved": 4,
+        "style_guardian_profiles": [
+          "warm_crayon",
+          "theatrical_anime"
+        ]
+      }
+    },
+    {
+      "id": "P2.1",
+      "phase": 2,
+      "title": "Multi-Pass Satsuei Compositor (CPU NumPy/OpenCV + Optional wgpu-py Hook) & Lighting Wash",
+      "target_version": "119.0.0",
+      "status": "completed",
+      "vm_runnable": true,
+      "deliverables": [
+        "Create anime_satsuei_optics.py implementing Rank 1-3 & 7-9 passes: warm filmic halation, Dual Kawase / multi-radius bloom, scene-to-actor lighting wash & light wrap, parafan gradient overlay, filmic 3D LUT, and subtle radial CA",
+        "Wire optional satsuei_preset into episode_studio.py with theatrical_anime profile support",
+        "Visual A/B contact strip comparison verified via view_file"
+      ],
+      "exit_gate": "Zero pure black/white pixels in warm_crayon mode; theatrical_anime satsuei passes verified visually; < 25ms/frame CPU overhead at 720p.",
+      "completed_at": "2026-12-08",
+      "verified_metrics": {
+        "all_phase1_and_p21_tests_passed": 80,
+        "p21_satsuei_tests_passed": 8,
+        "cpu_720p_ms_per_frame": 8.21,
+        "presets_supported": [
+          "none",
+          "warm_crayon_cinema",
+          "dawn_sakuga",
+          "twilight_drama",
+          "divine_celestial",
+          "storm_clash"
+        ],
+        "warm_crayon_pure_black_white_pixels": 0,
+        "theatrical_anime_guardian_score": 10.0,
+        "ab_visual_compare_verified": true
+      }
+    },
+    {
+      "id": "P2.2",
+      "phase": 2,
+      "title": "Multi-Character Dialogue Bus & Framing-Aware 3-Shape Japanese Kuchipaku Lip-Sync",
+      "target_version": "120.0.0",
+      "status": "completed",
+      "vm_runnable": true,
+      "deliverables": [
+        "Extend ShotBeat / EpisodeStudio to support DialogueLine list (speaker_id, actor1/actor2 independent lip-sync, per-line adelay stereo dialogue bus)",
+        "Implement framing-aware 3-shape kuchipaku (closed/half/wide quantized to 2s/3s on WS/MS, 6-viseme on CU/ECU) in facial_acting_director.py",
+        "Wire into agent_facade.py audio_synthesize_dialogue"
+      ],
+      "exit_gate": "Two-character dialogue scene animates actor1 and actor2 mouths independently with zero desync and authentic 2s/3s kuchipaku quantization.",
+      "completed_at": "2026-12-08",
+      "verified_metrics": {
+        "all_tests_passed": 89,
+        "p22_kuchipaku_tests_passed": 6,
+        "p22_dialogue_bus_tests_passed": 3,
+        "e2e_two_character_dialogue_lufs": -13.99,
+        "e2e_pure_black_white_pixels": 0,
+        "framing_quantization": "WS=on-3s(3-shape), MS=on-2s(3-shape), CU/ECU=6-viseme"
+      }
+    },
+    {
+      "id": "P2.3",
+      "phase": 2,
+      "title": "2.5D Layered Mesh / Bezier-Warp Rig Prototype & Cross-Fade Editorial Assembly",
+      "target_version": "121.0.0",
+      "status": "completed",
+      "vm_runnable": true,
+      "deliverables": [
+        "Create mesh_deform_rig_25d.py: CPU OpenCV/NumPy 2x2/3x3 Bezier-grid head-turn deformer (+-35 deg smooth yaw/pitch) + LBS limb-skinning prototype with clean wgpu-py GPU backend interface",
+        "Wire otio_timeline.py xfade + tpad=0.35 assembly into episode_master_export for smooth dissolve/dip transitions without audio drift"
+      ],
+      "exit_gate": "Head-turn sweep strip visually verified via view_file; 0-frame audio drift across multi-shot xfade export.",
+      "completed_at": "2026-12-08",
+      "verified_metrics": {
+        "all_tests_passed": 99,
+        "p23_mesh_rig_tests_passed": 7,
+        "p23_xfade_assembly_tests_passed": 3,
+        "head_turn_540x540_cpu_ms_per_frame": 0.41,
+        "head_turn_sweep_visually_verified": true,
+        "xfade_tpad_video_audio_drift_s": 0.0,
+        "xfade_master_lufs": -14.02
+      }
+    },
+    {
+      "id": "P3.1",
+      "phase": 3,
+      "title": "3-Tier Autonomous Visual QA Gate, Self-Repair Circuit Breaker & Remote GPU/ComfyUI/AniSora Adapter",
+      "target_version": "122.0.0",
+      "status": "completed",
+      "vm_runnable": true,
+      "deliverables": [
+        "Implement Tier-1 optical-flow freeze/jitter + bounds + EBU R128 true-peak QA in shot_inspect_qa",
+        "Implement 3x3 contact-sheet generator + self-repair JSON-Patch circuit breaker (max 3 retries/shot)",
+        "Add clean remote HTTP adapter interfaces for ComfyUI Qwen-Image-2.1 multiplane sets & Index-AniSora/AniDoc hero cuts (graceful procedural fallback when no remote GPU URL is configured)"
+      ],
+      "exit_gate": "Autonomous detect -> shot_patch -> single-shot cache re-render loop verified end-to-end with unit + integration tests.",
+      "completed_at": "2026-12-08",
+      "verified_metrics": {
+        "all_roadmap_tests_passed": 113,
+        "p31_qa_repair_tests_passed": 8,
+        "p31_remote_adapter_tests_passed": 6,
+        "tier1_optical_flow_freeze_jitter_true_peak_verified": true,
+        "contact_sheet_3x3_visually_verified": true,
+        "self_repair_circuit_breaker_max_retries": 3,
+        "remote_gpu_adapters_http_and_cpu_fallback_verified": true
+      }
+    }
+  ],
+  "roadmap_status": "ALL_PHASES_COMPLETED",
+  "polish_release_v123": {
+    "completed_at": "2026-12-08",
+    "all_tests_passed": 121,
+    "features": [
+      "apply_iro_tore_svg colored lineart in parallel_vector_renderer.py",
+      "ShotBeat declarative 2.5D head-turns (head_yaw_start_deg/end_deg/pitch_deg)",
+      "Per-actor ambient lighting wash & edge light-wrap in episode_studio.py",
+      "Optional 10-bit HEVC (yuv420p10le) export via video_bit_depth=10",
+      "Fixed FFmpeg ass=filename= escaping for paths containing '=' (e.g., ttl=63d)"
+    ],
+    "showcase_verified": {
+      "duration_s": 30.25,
+      "lufs": -13.94,
+      "true_peak_db": -1.5,
+      "v114_raw_true_peak_db": -0.74,
+      "raw_pure_black_white_pixels": 0
+    }
+  }
+}

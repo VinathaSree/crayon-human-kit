@@ -1,0 +1,55 @@
+{
+  "actor_bounds": [
+    {
+      "actor_id": "rama",
+      "bbox": [
+        350.0,
+        70.0,
+        930.0,
+        650.0
+      ],
+      "facing": "right",
+      "ground_delta_px": -506.0,
+      "in_frame": true,
+      "in_safe_action": true,
+      "x": 350.0,
+      "y": 70.0
+    },
+    {
+      "actor_id": "ravana",
+      "bbox": [
+        650.0,
+        70.0,
+        1230.0,
+        650.0
+      ],
+      "facing": "right",
+      "ground_delta_px": -506.0,
+      "in_frame": true,
+      "in_safe_action": false,
+      "x": 650.0,
+      "y": 70.0
+    }
+  ],
+  "bounds_ok": true,
+  "canvas": {
+    "height": 720,
+    "width": 1280
+  },
+  "duration_sec": 1.0,
+  "fps": 2,
+  "frame_count_2fps": 2,
+  "ground_y": 576,
+  "image_path": "/working_dir/c_aaebf3442aa8d5de/kit_work/kit_v112.0.0_theatrical_sakuga_polish_and_physics_lock/.animatics/t0_prev_animatic.png",
+  "ok": true,
+  "out_of_bounds_actors": [],
+  "pil_rendered": true,
+  "render_ms": 18.96,
+  "safe_action_box": [
+    64,
+    36,
+    1216,
+    684
+  ],
+  "shot_id": "t0_prev"
+}

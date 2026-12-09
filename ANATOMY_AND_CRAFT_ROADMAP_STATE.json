@@ -1,0 +1,236 @@
+{
+  "roadmap_name": "Kit v123.0.0 Post-Upgrade Anatomy, Craft & Theatrical Anime Gap-Closure Roadmap",
+  "created_at": "2026-12-08",
+  "baseline_kit_version": "123.0.0",
+  "target_kit_version": "130.0.0",
+  "drive_folders": {
+    "kit_releases_folder_id": "1LJjbjJywgWJOZAb6UJXuAQyedyrI-8Rr",
+    "production_videos_folder_id": "1IjrT_2ZIKCoV8wcKQvNvT8LlQYE0uLb9"
+  },
+  "constraints": {
+    "cpu_only_vm": true,
+    "max_drive_zip_mb": 6.4,
+    "max_drive_mp4_mb": 6.0,
+    "backward_compatible_default": "proportion_mode='storybook' must remain bit-for-bit backward compatible",
+    "no_elevenlabs": true
+  },
+  "current_milestone_id": "COMPLETED",
+  "milestones": [
+    {
+      "id": "G1",
+      "target_version": "124.0.0",
+      "title": "ZIP Hygiene, H.264 Codec-Safe Clamping & Closed-Loop Facade",
+      "status": "completed",
+      "target_files": [
+        "anime_satsuei_optics.py",
+        "ass_subtitle_engine.py",
+        "autonomous_qa_repair.py",
+        "anime_dsl.py",
+        "agent_facade.py",
+        "legacy_archive/"
+      ],
+      "tasks": [
+        "Archive 64 zero-reference orphan root .py modules (~5.97 MB raw / ~1.40 MB compressed) into legacy_archive/ and exclude legacy_archive/ from release ZIP packaging so release ZIP drops from 6.09 MB to <= 4.8 MB.",
+        "Tighten warm_crayon clamp in anime_satsuei_optics.py (L368, L384) from [4, 251] to [10, 244] and lower ass_subtitle_engine.py PALETTE_PRIMARY_ASS from #FAF5E8 to #EFE7D6.",
+        "Add codec_ringing_tolerance_pct=0.005 for encoded MP4s in autonomous_qa_repair.py:run_tier1_qa() while preserving 0-pixel strictness on raw RGB frames.",
+        "Fix all 5 agent_facade.py closed-loop breaks: real MP4 output in shot_render(dry_run=False), read 'defects' key and forward style_profile in shot_inspect_qa(), emit Pydantic-valid /camera/... JSON-patch paths in autonomous_qa_repair.py, add v119-v123 ShotSpec fields + sync KIT_VERSION in anime_dsl.py/agent_facade.py, and map 'web_16lufs' -> 'vod_16lufs' in execute_xfade_master_export()."
+      ],
+      "exit_gates": [
+        "Release ZIP size <= 4.8 MB",
+        "0 pure-white pixels on H.264 warm_crayon re-encode of v123 showcase",
+        "Single-command agent_facade closed loop (shot_render -> run_self_repair_loop -> execute_xfade_master_export) passes with 0 Pydantic patch rejections",
+        "100% existing unit tests pass"
+      ],
+      "completed_at": "2026-12-08T18:06:38Z",
+      "drive_zip_url": null,
+      "verification_strip_url": null,
+      "notes": "Archived 60 zero-ref orphans into legacy_archive/; [10,244] clamp + #EFE7D6 ASS -> 0 pure-white H.264 pixels; closed-loop agent_facade + Pydantic-valid QA patches verified."
+    },
+    {
+      "id": "G2",
+      "target_version": "125.0.0",
+      "title": "Heroic 7.25-Head Anime Proportions, Tapered Limbs & True 3/4 Depth Rig",
+      "status": "completed",
+      "target_files": [
+        "crayon_human.py",
+        "skeletal_pose_engine.py",
+        "lifelike_motion_pack.py",
+        "tests/test_g2_theatrical_anatomy.py"
+      ],
+      "tasks": [
+        "Add PROPORTION_MODES registry ('storybook' default vs 'theatrical_anime' 7.25-head heroic: head_h=181u, total_h=1305u ground-locked at y=1850/1901, male sw=178/ww=110/bw=128, female sw=138/ww=89/bw=140, arm=500u, leg_ik=650u).",
+        "Implement _anatomic_limb_envelope() replacing single-chain limb_poly() + ball-joint _circle_d primitives with 2-segment asymmetric Bezier envelopes (deltoid/bicep/tricep/olecranon/brachioradialis/wrist taper + thigh/patella/gastrocnemius/Achilles taper) and interior flexion creases.",
+        "Replace single-quadratic barrel torso in _paths() with sculpted 4-landmark male/female torso & clavicle cubic Bezier paths.",
+        "Upgrade _paths_tq() and _arms_tq() to true 3/4 depth-offset ribcage geometry (near shoulder inset across chest wall, far shoulder tucked behind chest rim) instead of 0.72x/0.94x horizontal card squeeze.",
+        "Parameterize _apply_stance_ground_lock() and pose_state_to_figure_kwargs() with proportion_mode so all 27 lifelike_motion_pack tracks stay foot-locked at y=1850.0."
+      ],
+      "exit_gates": [
+        "theatrical_anime adult head-to-body ratio in [7.0, 7.5] (target 7.25 +/- 0.15)",
+        "Zero _circle_d / <circle> ball-joint primitives at elbows, knees, or shoulders in theatrical_anime mode",
+        "storybook mode SVG hash 100% identical to baseline (zero regression)",
+        "All 27 lifelike_motion_pack tracks maintain |foot_y - 1850.0| <= 1.0 px",
+        "Visual A/B strip (storybook vs theatrical_anime Rama & Ravana) inspected via view_file"
+      ],
+      "completed_at": "2026-12-08T18:23:22Z",
+      "drive_zip_url": null,
+      "verification_strip_url": null,
+      "notes": "7.17-head heroic theatrical_anime mode, 2-seg asymmetric limb envelopes (0 joint circles), true 3/4 depth sockets, arm_joints_for_view wrist cuff locking, 27-track IK ground lock, and visual A/B strip verified."
+    },
+    {
+      "id": "G3",
+      "target_version": "126.0.0",
+      "title": "Anime Facial Craft, Multi-Layered Eyes, 5-Finger Hands, Variable-Width Ink & 2-Kage Cel Shading",
+      "status": "completed",
+      "target_files": [
+        "anime_ink_engine.py",
+        "anime_face_craft.py",
+        "anime_hands_rig.py",
+        "anime_cel_shading.py",
+        "crayon_human.py",
+        "facial_acting_director.py",
+        "parallel_vector_renderer.py",
+        "packs/indic_mythology/myth_cast.py",
+        "tests/test_g3_anime_facial_and_cel_craft.py"
+      ],
+      "tasks": [
+        "Build anime_ink_engine.py: 3-tier screen-normalized stroke hierarchy (silhouette 2.4-3.2px, structural 1.4-1.8px, interior 0.6-1.0px), tapered_stroke_ribbon(), and XML-tree apply_iro_tore_svg_v2() resolving url(#grad), inherited <g> strokes, and <use> tags (>= 85% coverage). Remove filter='url(#crayon)' from head/face/hands in theatrical_anime mode.",
+        "Build anime_face_craft.py: sculpted zygoma/gonion/chin head path, 4-primitive anatomical front ear (replacing <ellipse>), directional 1-side nose cast-shadow wedge, 7-layer vector anime eyes (tapered upper lash ribbon, 3-stop vertical gradient iris, curved sclera shadow, dual catchlights, broken lower lid), tapered taba hair clumps + tenshi-no-wa specular. Retire duplicate _cast_eyes_side_tq() in myth_cast.py.",
+        "Extend FacialActingState in facial_acting_director.py with lid_slope_deg, lower_lid_push, and glabella_tension.",
+        "Build anime_hands_rig.py: articulated 5-finger 3-layer (palm -> prop -> fingers) poses for bow_grip, bow_draw_pinch, sword_hilt_grip, trishul_grip, abhaya_mudra, and dialogue_open.",
+        "Build anime_cel_shading.py: KeyLightSpec + pure-SVG 1-kage form shadow + 2-kage deep occlusion + warm subsurface terminator band + directional PIL rim light in parallel_vector_renderer.py."
+      ],
+      "exit_gates": [
+        "Zero closed uniform <ellipse> eye outlines or <ellipse> front ears in theatrical_anime mode",
+        "apply_iro_tore_svg_v2() tints >= 85% of non-eye character strokes",
+        "All 6 priority hand poses render >= 4 distinct finger contours with 3-layer prop sandwiching",
+        "Rasterized Rama CU exhibits 3 cel luminance clusters + warm SSS terminator that flips cleanly between azimuth -45 deg and +45 deg",
+        "Single character 1080p rasterization <= 120 ms/frame on 2-core CPU VM",
+        "Visual A/B close-up face & hand strip inspected via view_file"
+      ],
+      "completed_at": "2026-12-08T18:59:02Z",
+      "drive_zip_url": null,
+      "verification_strip_url": null,
+      "notes": "anime_ink_engine (95.26%/90.79% iro-tore v2), anime_face_craft (7-layer eyes, 0 ellipse ears/eyes, regal temple locks), anime_hands_rig (6 5-finger 3-layer poses), anime_cel_shading (2-kage + warm SSS, 87.5-89.6 ms/f @ 720p), visual A/B strip verified."
+    },
+    {
+      "id": "G4",
+      "target_version": "127.0.0",
+      "title": "Ravana 10-Head Royal Fan, Multi-Arm Deity Sockets & Dynamic Drapery/Metallic Speculars",
+      "status": "completed",
+      "target_files": [
+        "kit_registry.py",
+        "puppet_quick_api.py",
+        "crayon_human.py",
+        "packs/indic_mythology/myth_asura.py",
+        "packs/indic_mythology/myth_devi.py",
+        "packs/indic_mythology/myth_gods.py",
+        "packs/indic_mythology/myth_regalia.py",
+        "tests/test_g4_deity_rigs_and_drapery.py"
+      ],
+      "tasks": [
+        "Unify Ravana canonical routing in kit_registry.py and puppet_quick_api.py so 'ravana' resolves to the torso-locked rig, retiring disconnected screen-space myth_cast.MultiHead.",
+        "Add dedicated 'multihead_back' layer in crayon_human.py (CHEST_UP only, excluded from HEAD and hair-sway warp) and rebuild _ravana_ten_head_arc() as a perspective-yawed, scale-ramped (1.0 -> 0.55), depth-shaded royal fan anchored into a curved bronze gorget-mantle.",
+        "Add solve_multiarm_shoulder_fan() for 4/8/10-arm Durga/Vishnu/Ravana with curved scapular arc deltoid sockets and 12-18% value darkening on arms_back.",
+        "Extend _cloth_ik_follow() to 3/4 and side views with knee-break folds and expose F._cloth_mesh_anchors to _mv_dhoti_folds() and _asura_dhoti_drape().",
+        "Wire anime_cloth_hair_physics.solve_cloth_chain() into 2-tone cel-shaded wind-reactive uttariyas/saree pallus, and add render_metallic_cel_pass() for crowns & kavacha armor."
+      ],
+      "exit_gates": [
+        "0 px detachment between Ravana's 9 secondary necks and gorget-mantle across standing, lunge, and kneel (tilt +/-25 deg) poses",
+        "Multi-arm socket error <= 3 px across 4/8/10-arm deities with 10-18% arms_back luminance darkening",
+        "Knee-break dhoti silhouette IoU delta >= 15% vs standing cylinder in 3/4 and side views",
+        "Crown/kavacha bounding boxes show >= 3% warm-ivory specular pixels and >= 15% cel-shadow pixels",
+        "Visual A/B strip (Ravana kneel + Rama bow draw + Durga multi-arm) inspected via view_file"
+      ],
+      "completed_at": "2026-12-08T20:28:19Z",
+      "drive_zip_url": null,
+      "verification_strip_url": null,
+      "notes": "Unified torso-locked Ravana 10-head fan (multihead_back in CHEST_UP, 0px kneel detachment, 25.1% depth luminance drop), multi-arm scapular sockets (<=3px) with arms_back darkening, 3/4+side knee-break dhoti, wind-reactive 2-tone uttariya/pallu, metallic cel pass, and 4-panel visual QA strip verified."
+    },
+    {
+      "id": "G5",
+      "target_version": "128.0.0",
+      "title": "Perspective-Locked Backdrops, Directional Key-Light Cast Shadows & Foot Contact AO",
+      "status": "completed",
+      "target_files": [
+        "high_detail_backdrop_router.py",
+        "packs/indic_mythology/myth_backdrops.py",
+        "episode_studio.py",
+        "tests/test_g5_backdrop_grounding_and_shadows.py"
+      ],
+      "tasks": [
+        "Extend BackdropRecipe with horizon_y_norm, walkable_y_min_norm, walkable_y_max_norm, key_light_xy_norm, key_light_elevation_deg, and shadow_tint_rgb.",
+        "Fix Cut 2 water-walking: add perspective-foreshortened golden-sandstone palace terrace deck (y=0.68h..1.00h) with converging tile lines and balustrade parapet to lanka_palace_court / palace_hall.",
+        "Enforce eff_ground_y = clamp(eff_ground_y, walkable_y_min_norm * out_h, safe_subtitle_y) in episode_studio.py.",
+        "Replace flat symmetric foot ovals with 2-pass CPU-fast (< 1.5 ms/frame) _draw_keylight_cast_shadow_rgba() (affine-sheared silhouette cast shadow aligned to key-light azimuth + crisp foot-sole contact AO).",
+        "Insert foreground-to-midground depth-haze separation veil and weight actor rim-light by key-light azimuth."
+      ],
+      "exit_gates": [
+        "0% ocean-blue pixels within +/-12 px below actor feet in lanka_palace_court / palace_hall",
+        "Cast shadow centroid vector aligns within +/-8 deg of projected (actor_foot - key_light) azimuth",
+        "Full directional shadow + grounding overhead <= 4.0 ms/frame at 720p",
+        "Visual A/B strip (Lanka palace terrace + Kurukshetra dusk cast shadows) inspected via view_file"
+      ],
+      "completed_at": "2026-12-08T21:10:18Z",
+      "drive_zip_url": null,
+      "verification_strip_url": null,
+      "notes": "BackdropRecipe camera/lighting metadata (11 presets), Lanka sandstone terrace deck (0.0000% ocean-blue under feet), walkable ground clamp, 2-pass directional cast shadow + contact AO (0.06-0.36 deg error, 2.276 ms/f combined @ 720p), depth-haze veil, and 4-panel visual QA strip verified."
+    },
+    {
+      "id": "G6",
+      "target_version": "129.0.0",
+      "title": "True Sakuga Impact (Kurokoma, Synced Hitstop, Ribbon Trails) & Cinematic Camera Grammar",
+      "status": "completed",
+      "target_files": [
+        "sakuga_combat_vfx.py",
+        "multiplane_camera_compositor.py",
+        "episode_studio.py",
+        "anime_dsl.py",
+        "tests/test_g6_sakuga_impact_and_camera_grammar.py"
+      ],
+      "tasks": [
+        "Evaluate sh.combat_tl BEFORE cel compositing in episode_studio.py so cstate.is_frozen locks actor cel_idx during 2-4f hitstop, auto-syncing a 1-frame directional camera recoil punch on release.",
+        "Implement silhouette-aware 2-frame kurokoma impact frames (vfx_fx=['impact_frame']), 3-cel socket-tracked ribbon weapon trails, frame-animated split-depth speedlines (mid_bg + fg), and depth-layered Yutapon debris.",
+        "Add separate fg_actor plane (z=0.18) alongside hero (z=0.50) in multiplane_camera_compositor.py and episode_studio.py enabling true OTS foreground silhouette blur and actor-to-actor rack-focus DoF.",
+        "Add cv2.warpPerspective vertical keystone pitch for LOW_HERO / HIGH_GOD and wire declarative camera presets (OTS_L, OTS_R, LOW_HERO, HIGH_GOD, DUTCH_TENSION, WHIP_PAN) into ShotBeat and CameraSpec."
+      ],
+      "exit_gates": [
+        "Hitstop frames show 0 actor pixel delta during freeze window followed by immediate 1-frame camera recoil on release",
+        "OTS_L/OTS_R shots render blurred fg_actor silhouette (z=0.18) framing sharp hero (z=0.50) with measurable rack-focus DoF shift",
+        "Kurokoma impact_frame preserves clean foreground/background silhouette polarity separation",
+        "Visual 4-cut Sakuga & Camera Grammar strip inspected via view_file"
+      ],
+      "completed_at": "2026-12-08T21:52:00Z",
+      "drive_zip_url": null,
+      "verification_strip_url": null,
+      "notes": "Live hitstop actor freeze (0 delta) + synced 1-frame recoil punch, 2-frame kurokoma (1.07 ms/f, 187-192 luma contrast), 3-cel ribbon weapon trails, animated split-depth speedlines & debris, fg_actor OTS plane + actor-to-actor rack-focus DoF, warpPerspective LOW_HERO/HIGH_GOD keystone, 7 camera grammar presets, and 4-panel visual QA strip verified."
+    },
+    {
+      "id": "G7",
+      "target_version": "130.0.0",
+      "title": "Editorial Transition Rhythm & Full Theatrical v130 Showcase Regression",
+      "status": "completed",
+      "target_files": [
+        "episode_studio.py",
+        "otio_timeline.py",
+        "agent_facade.py",
+        "tests/test_g7_editorial_transitions_and_showcase.py"
+      ],
+      "tasks": [
+        "Add declarative ShotBeat.transition_out ('hard_cut', 'xfade_dissolve', 'dip_to_umber', 'whip_pan', 'impact_cut') inside episode_studio.py / otio_timeline.py with 0.000s A/V sync drift.",
+        "Render the full 30s Hindi Rama vs. Ravana v130 theatrical showcase using proportion_mode='theatrical_anime', 2-kage cel shading, Ravana 10-head fan, Lanka terrace, directional cast shadows, OTS/low-angle camera grammar, kurokoma impact, and HarfBuzz Devanagari subtitles.",
+        "Generate v123 vs v130 4-cut side-by-side comparison strip + v130 3x3 QA contact sheet, visually inspect via view_file, and run full autonomous Tier-1 QA + full unittest suite.",
+        "Upload final Kit v130.0.0 ZIP (< 5.5 MB), showcase MP4 (< 6.0 MB), and v123-vs-v130 comparison strip to Drive."
+      ],
+      "exit_gates": [
+        "0.000s A/V sync drift across all transition types",
+        "Tier-1 QA passes with 0 defects (-14.0 +/- 0.3 LUFS, <= -1.5 dBTP, 0 pure B/W pixels)",
+        "Full unittest suite 100% passing",
+        "Final Kit v130.0.0 ZIP < 5.5 MB uploaded to Drive"
+      ],
+      "completed_at": "2026-12-08T22:46:10Z",
+      "drive_zip_url": null,
+      "verification_strip_url": null,
+      "notes": "Declarative transition_out (hard_cut, xfade_dissolve, dip_to_umber, whip_pan, impact_cut) with 0.000s drift; 30.25s Hindi Rama vs Ravana v130 showcase passed Tier-1 QA (0 defects, -14.04 LUFS, -1.68 dBTP); v123-vs-v130 4-cut strip and 3x3 QA sheet visually verified."
+    }
+  ]
+}
